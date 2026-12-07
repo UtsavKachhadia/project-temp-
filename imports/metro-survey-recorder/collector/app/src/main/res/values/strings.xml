@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Metro Survey Recorder</string>
+    <string name="mode_manual_only">Manual Only</string>
+    <string name="mode_location">With Location</string>
+    <string name="btn_start_manual">Start manual only</string>
+    <string name="btn_start_location">Start with location</string>
+    <string name="btn_saved_sessions">Saved sessions</string>
+    <string name="btn_mark_now">MARK NOW</string>
+    <string name="btn_end_session">End session</string>
+    <string name="ride_note_hint">Ride note (e.g. Direction, Train ID, Car #)</string>
+    <string name="location_permission_explanation">Location mode uses the GPS/GNSS receiver to snapshot coordinates and detect possible stops automatically. High accuracy GPS is required for automatic stops.</string>
+    <string name="copy_coordinates">Copy coordinates</string>
+    <string name="coordinates_copied">Coordinates copied to clipboard</string>
+    <string name="no_coordinates_available">No coordinates available</string>
+    <string name="classify_station">Classify as station</string>
+    <string name="classify_track_halt">Classify as track halt</string>
+    <string name="export_zip">Export ZIP</string>
+    <string name="action_stop">Stop</string>
+    <string name="notification_recording_title">Metro Survey Recording</string>
+    <string name="notification_recording_text">Recording survey observations…</string>
+</resources>

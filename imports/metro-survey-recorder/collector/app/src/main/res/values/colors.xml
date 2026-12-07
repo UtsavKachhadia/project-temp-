@@ -1,0 +1,14 @@
+<resources>
+    <color name="primary">#006064</color>
+    <color name="primary_dark">#00363a</color>
+    <color name="accent">#00838f</color>
+    <color name="background">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#616161</color>
+    <color name="mark_button_bg">#B71C1C</color>
+    <color name="mark_button_text">#FFFFFF</color>
+    <color name="status_fresh">#1B5E20</color>
+    <color name="status_stale">#E65100</color>
+    <color name="status_poor">#B71C1C</color>
+</resources>
