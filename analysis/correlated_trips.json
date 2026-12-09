@@ -1,0 +1,4483 @@
+{
+  "stations": [
+    {
+      "id": "ns-apmc",
+      "name": "APMC",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 22.99773,
+      "longitude": 72.53725,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-jivraj",
+      "name": "Jivraj Park",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.00551,
+      "longitude": 72.53357,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-rajiv",
+      "name": "Rajiv Nagar",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.00973,
+      "longitude": 72.53686,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-shreyas",
+      "name": "Shreyas",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.01364,
+      "longitude": 72.54944,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-paldi",
+      "name": "Paldi",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.01846,
+      "longitude": 72.56216,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-gandhigram",
+      "name": "Gandhigram",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.02667,
+      "longitude": 72.5689,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "int-old-high-court",
+      "name": "Old High Court",
+      "corridors": [
+        "North-South",
+        "East-West"
+      ],
+      "line_codes": [
+        "RED",
+        "BLUE"
+      ],
+      "latitude": 23.03733,
+      "longitude": 72.56704,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": true
+    },
+    {
+      "id": "ns-usmanpura",
+      "name": "Usmanpura",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.046,
+      "longitude": 72.56498,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-vijay-nagar",
+      "name": "Vijay Nagar",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.05618,
+      "longitude": 72.56239,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-vadaj",
+      "name": "Vadaj",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.06766,
+      "longitude": 72.5658,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-ranip",
+      "name": "Ranip",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.06774,
+      "longitude": 72.5741,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-sabarmati-rly",
+      "name": "Sabarmati Railway Station",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.0695,
+      "longitude": 72.5863,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-aec",
+      "name": "AEC",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.07511,
+      "longitude": 72.59321,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ns-sabarmati",
+      "name": "Sabarmati",
+      "corridors": [
+        "North-South"
+      ],
+      "line_codes": [
+        "RED"
+      ],
+      "latitude": 23.08564,
+      "longitude": 72.59228,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "int-motera-stadium",
+      "name": "Motera Stadium",
+      "corridors": [
+        "North-South",
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "RED",
+        "YELLOW"
+      ],
+      "latitude": 23.09654,
+      "longitude": 72.60071,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": true
+    },
+    {
+      "id": "ew-thaltej-gam",
+      "name": "Thaltej Gam",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.0504,
+      "longitude": 72.5078,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-thaltej",
+      "name": "Thaltej",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.04974,
+      "longitude": 72.51621,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-doordarshan",
+      "name": "Doordarshan Kendra",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.04817,
+      "longitude": 72.52447,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-gurukul",
+      "name": "Gurukul Road",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.04587,
+      "longitude": 72.53493,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-gujarat-univ",
+      "name": "Gujarat University",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.04486,
+      "longitude": 72.54361,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-commerce-six",
+      "name": "Commerce Six Road",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.0407,
+      "longitude": 72.55302,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-sp-stadium",
+      "name": "SP Stadium",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.03987,
+      "longitude": 72.56164,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-shahpur",
+      "name": "Shahpur",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.0392,
+      "longitude": 72.58124,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Underground",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-gheekanta",
+      "name": "Gheekanta",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.0286,
+      "longitude": 72.58683,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Underground",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-kalupur-rly",
+      "name": "Kalupur Railway Station",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.02512,
+      "longitude": 72.60305,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Underground",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-kankaria-east",
+      "name": "Kankaria East",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.0152,
+      "longitude": 72.60442,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Underground",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-apparel-park",
+      "name": "Apparel Park",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.01069,
+      "longitude": 72.61807,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-amraiwadi",
+      "name": "Amraiwadi",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.00776,
+      "longitude": 72.62866,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-rabari-colony",
+      "name": "Rabari Colony",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.00553,
+      "longitude": 72.63545,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-vastral",
+      "name": "Vastral",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 23.0036,
+      "longitude": 72.64761,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-nirant-cross",
+      "name": "Nirant Cross Road",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 22.99982,
+      "longitude": 72.65891,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "ew-vastral-gam",
+      "name": "Vastral Gam",
+      "corridors": [
+        "East-West"
+      ],
+      "line_codes": [
+        "BLUE"
+      ],
+      "latitude": 22.99724,
+      "longitude": 72.66766,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-koteshwar",
+      "name": "Koteshwar Road",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.10595,
+      "longitude": 72.60091,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-vishwakarma",
+      "name": "Vishwakarma College",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.11447,
+      "longitude": 72.60613,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-tapovan",
+      "name": "Tapovan Circle",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.12013,
+      "longitude": 72.61324,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-narmada-canal",
+      "name": "Narmada Canal",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.12516,
+      "longitude": 72.61957,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-koba-circle",
+      "name": "Koba Circle",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.13226,
+      "longitude": 72.62849,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-juna-koba",
+      "name": "Juna Koba",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.14182,
+      "longitude": 72.63361,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-koba-gam",
+      "name": "Koba Gam",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.14655,
+      "longitude": 72.6412,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "int-gnlu",
+      "name": "GNLU",
+      "corridors": [
+        "Phase-2-Main",
+        "Phase-2-Branch"
+      ],
+      "line_codes": [
+        "YELLOW",
+        "VIOLET"
+      ],
+      "latitude": 23.1544,
+      "longitude": 72.6474,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": true
+    },
+    {
+      "id": "p2-raysan",
+      "name": "Raysan",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.1671,
+      "longitude": 72.6425,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-randesan",
+      "name": "Randesan",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.1791,
+      "longitude": 72.6473,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-dholakuva",
+      "name": "Dholakuva Circle",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.1873,
+      "longitude": 72.6468,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-infocity",
+      "name": "Infocity",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.192,
+      "longitude": 72.6343,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-sector-1",
+      "name": "Sector 1",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.1999,
+      "longitude": 72.6446,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-sector-10a",
+      "name": "Sector 10A",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.2109,
+      "longitude": 72.64639,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-sachivalaya",
+      "name": "Sachivalaya",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.2151,
+      "longitude": 72.65651,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-akshardham",
+      "name": "Akshardham",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.22368,
+      "longitude": 72.66418,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-juna-sachivalaya",
+      "name": "Juna Sachivalaya",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.22893,
+      "longitude": 72.65942,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-sector-16",
+      "name": "Sector 16",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.23388,
+      "longitude": 72.65017,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-sector-24",
+      "name": "Sector 24",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.24215,
+      "longitude": 72.64387,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2-mahatma-mandir",
+      "name": "Mahatma Mandir",
+      "corridors": [
+        "Phase-2-Main"
+      ],
+      "line_codes": [
+        "YELLOW"
+      ],
+      "latitude": 23.23232,
+      "longitude": 72.6314,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2b-pdpu",
+      "name": "PDPU",
+      "corridors": [
+        "Phase-2-Branch"
+      ],
+      "line_codes": [
+        "VIOLET"
+      ],
+      "latitude": 23.1549,
+      "longitude": 72.6612,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    },
+    {
+      "id": "p2b-gift-city",
+      "name": "GIFT City",
+      "corridors": [
+        "Phase-2-Branch"
+      ],
+      "line_codes": [
+        "VIOLET"
+      ],
+      "latitude": 23.15336,
+      "longitude": 72.68555,
+      "radius_m": 50.0,
+      "status": "OPERATIONAL",
+      "layout": "Elevated",
+      "is_interchange": false
+    }
+  ],
+  "trips": [
+    {
+      "trip_id": "gnlu-apmc",
+      "folder": "gnlu to apmc",
+      "label": "GNLU \u2192 APMC",
+      "corridor": "North-South (Phase 2 + Phase 1)",
+      "start_station_label": "gnlu",
+      "start_time_ist": "10:25:35",
+      "end_time_ist": "11:16:10",
+      "total_duration_s": 3035.0,
+      "start_to_first_coord_s": 9.3,
+      "events": [
+        {
+          "idx": 0,
+          "seq": 1,
+          "type": "session_started",
+          "method": "",
+          "review_state": "unreviewed",
+          "coordinate_status": "missing",
+          "start_station_label": "gnlu",
+          "lat": null,
+          "lon": null,
+          "accuracy_m": null,
+          "elapsed_ns": 0,
+          "obs_rt_ns": 7513080850290,
+          "obs_ms": 1796792135764,
+          "obs_ist": "10:25:35",
+          "matched": null
+        },
+        {
+          "idx": 1,
+          "seq": 11,
+          "type": "manual_marker",
+          "method": "manual_press",
+          "review_state": "rejected",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.154303054325283,
+          "lon": 72.64742036350071,
+          "accuracy_m": 8.7,
+          "elapsed_ns": 9275020704,
+          "obs_rt_ns": 7522355870994,
+          "obs_ms": 1796792145039,
+          "obs_ist": "10:25:45",
+          "matched": {
+            "station_id": "int-gnlu",
+            "station_name": "GNLU",
+            "line_codes": [
+              "YELLOW",
+              "VIOLET"
+            ],
+            "corridors": [
+              "Phase-2-Main",
+              "Phase-2-Branch"
+            ],
+            "db_lat": 23.1544,
+            "db_lon": 72.6474,
+            "offset_m": 11.0,
+            "offset_bearing_deg": 169.1,
+            "second_nearest_name": "Koba Gam",
+            "second_nearest_m": 1071.3,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 2,
+          "seq": 107,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.14757934305817,
+          "lon": 72.64391262084246,
+          "accuracy_m": 16.8,
+          "elapsed_ns": 82226984416,
+          "obs_rt_ns": 7595307834706,
+          "obs_ms": 1796792217991,
+          "obs_ist": "10:26:57",
+          "matched": {
+            "station_id": "p2-koba-gam",
+            "station_name": "Koba Gam",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.14655,
+            "db_lon": 72.6412,
+            "offset_m": 300.0,
+            "offset_bearing_deg": 67.6,
+            "second_nearest_name": "GNLU",
+            "second_nearest_m": 838.1,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 3,
+          "seq": 245,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.141908566467464,
+          "lon": 72.63859086669981,
+          "accuracy_m": 17.9,
+          "elapsed_ns": 187226845709,
+          "obs_rt_ns": 7700307695999,
+          "obs_ms": 1796792322992,
+          "obs_ist": "10:28:42",
+          "matched": {
+            "station_id": "p2-juna-koba",
+            "station_name": "Juna Koba",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.14182,
+            "db_lon": 72.63361,
+            "offset_m": 509.4,
+            "offset_bearing_deg": 88.9,
+            "second_nearest_name": "Koba Gam",
+            "second_nearest_m": 581.0,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 4,
+          "seq": 475,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.132255505770445,
+          "lon": 72.63100155629218,
+          "accuracy_m": 21.4,
+          "elapsed_ns": 363226259341,
+          "obs_rt_ns": 7876307109631,
+          "obs_ms": 1796792498990,
+          "obs_ist": "10:31:38",
+          "matched": {
+            "station_id": "p2-koba-circle",
+            "station_name": "Koba Circle",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.13226,
+            "db_lon": 72.62849,
+            "offset_m": 256.8,
+            "offset_bearing_deg": 90.1,
+            "second_nearest_name": "Juna Koba",
+            "second_nearest_m": 1096.5,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 5,
+          "seq": 626,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.125194548629224,
+          "lon": 72.62224012054503,
+          "accuracy_m": 18.4,
+          "elapsed_ns": 478226106315,
+          "obs_rt_ns": 7991306956605,
+          "obs_ms": 1796792613991,
+          "obs_ist": "10:33:33",
+          "matched": {
+            "station_id": "p2-narmada-canal",
+            "station_name": "Narmada Canal",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.12516,
+            "db_lon": 72.61957,
+            "offset_m": 273.1,
+            "offset_bearing_deg": 89.2,
+            "second_nearest_name": "Koba Circle",
+            "second_nearest_m": 1012.8,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 6,
+          "seq": 767,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.120189127512276,
+          "lon": 72.61588219553232,
+          "accuracy_m": 19.4,
+          "elapsed_ns": 585225964632,
+          "obs_rt_ns": 8098306814922,
+          "obs_ms": 1796792720990,
+          "obs_ist": "10:35:20",
+          "matched": {
+            "station_id": "p2-tapovan",
+            "station_name": "Tapovan Circle",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.12013,
+            "db_lon": 72.61324,
+            "offset_m": 270.3,
+            "offset_bearing_deg": 88.6,
+            "second_nearest_name": "Narmada Canal",
+            "second_nearest_m": 669.1,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 7,
+          "seq": 900,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.11440020799637,
+          "lon": 72.60865255258977,
+          "accuracy_m": 23.5,
+          "elapsed_ns": 687225805287,
+          "obs_rt_ns": 8200306655577,
+          "obs_ms": 1796792822990,
+          "obs_ist": "10:37:02",
+          "matched": {
+            "station_id": "p2-vishwakarma",
+            "station_name": "Vishwakarma College",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.11447,
+            "db_lon": 72.60613,
+            "offset_m": 258.1,
+            "offset_bearing_deg": 91.7,
+            "second_nearest_name": "Tapovan Circle",
+            "second_nearest_m": 791.2,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 8,
+          "seq": 1058,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.105922625400126,
+          "lon": 72.60343917645514,
+          "accuracy_m": 16.3,
+          "elapsed_ns": 808225681441,
+          "obs_rt_ns": 8321306531731,
+          "obs_ms": 1796792943990,
+          "obs_ist": "10:39:03",
+          "matched": {
+            "station_id": "p2-koteshwar",
+            "station_name": "Koteshwar Road",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.10595,
+            "db_lon": 72.60091,
+            "offset_m": 258.7,
+            "offset_bearing_deg": 90.7,
+            "second_nearest_name": "Vishwakarma College",
+            "second_nearest_m": 989.5,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 9,
+          "seq": 1260,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.09674951247871,
+          "lon": 72.59672191925347,
+          "accuracy_m": 21.4,
+          "elapsed_ns": 962225533374,
+          "obs_rt_ns": 8475306383664,
+          "obs_ms": 1796793097990,
+          "obs_ist": "10:41:37",
+          "matched": {
+            "station_id": "int-motera-stadium",
+            "station_name": "Motera Stadium",
+            "line_codes": [
+              "RED",
+              "YELLOW"
+            ],
+            "corridors": [
+              "North-South",
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.09654,
+            "db_lon": 72.60071,
+            "offset_m": 408.6,
+            "offset_bearing_deg": 273.3,
+            "second_nearest_name": "Koteshwar Road",
+            "second_nearest_m": 1109.1,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 10,
+          "seq": 1469,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.08559977915138,
+          "lon": 72.59222620166838,
+          "accuracy_m": 11.2,
+          "elapsed_ns": 1122225405833,
+          "obs_rt_ns": 8635306256123,
+          "obs_ms": 1796793257989,
+          "obs_ist": "10:44:17",
+          "matched": {
+            "station_id": "ns-sabarmati",
+            "station_name": "Sabarmati",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.08564,
+            "db_lon": 72.59228,
+            "offset_m": 7.1,
+            "offset_bearing_deg": 230.9,
+            "second_nearest_name": "AEC",
+            "second_nearest_m": 1170.7,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 11,
+          "seq": 1709,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.075166237540543,
+          "lon": 72.59329481050372,
+          "accuracy_m": 10.7,
+          "elapsed_ns": 1307225241381,
+          "obs_rt_ns": 8820306091671,
+          "obs_ms": 1796793442989,
+          "obs_ist": "10:47:22",
+          "matched": {
+            "station_id": "ns-aec",
+            "station_name": "AEC",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.07511,
+            "db_lon": 72.59321,
+            "offset_m": 10.7,
+            "offset_bearing_deg": 54.2,
+            "second_nearest_name": "Sabarmati Railway Station",
+            "second_nearest_m": 953.4,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 12,
+          "seq": 1902,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.069757060147822,
+          "lon": 72.58657713420689,
+          "accuracy_m": 11.2,
+          "elapsed_ns": 1453225190464,
+          "obs_rt_ns": 8966306040754,
+          "obs_ms": 1796793588990,
+          "obs_ist": "10:49:48",
+          "matched": {
+            "station_id": "ns-sabarmati-rly",
+            "station_name": "Sabarmati Railway Station",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.0695,
+            "db_lon": 72.5863,
+            "offset_m": 40.3,
+            "offset_bearing_deg": 44.8,
+            "second_nearest_name": "AEC",
+            "second_nearest_m": 902.6,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 13,
+          "seq": 2088,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.067753072828054,
+          "lon": 72.57408315315843,
+          "accuracy_m": 13.8,
+          "elapsed_ns": 1595224997828,
+          "obs_rt_ns": 9108305848118,
+          "obs_ms": 1796793730990,
+          "obs_ist": "10:52:10",
+          "matched": {
+            "station_id": "ns-ranip",
+            "station_name": "Ranip",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.06774,
+            "db_lon": 72.5741,
+            "offset_m": 2.3,
+            "offset_bearing_deg": 310.1,
+            "second_nearest_name": "Vadaj",
+            "second_nearest_m": 847.5,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 14,
+          "seq": 2230,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.067734171636403,
+          "lon": 72.56583946757019,
+          "accuracy_m": 31.6,
+          "elapsed_ns": 1702224870326,
+          "obs_rt_ns": 9215305720616,
+          "obs_ms": 1796793837989,
+          "obs_ist": "10:53:57",
+          "matched": {
+            "station_id": "ns-vadaj",
+            "station_name": "Vadaj",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.06766,
+            "db_lon": 72.5658,
+            "offset_m": 9.2,
+            "offset_bearing_deg": 26.1,
+            "second_nearest_name": "Ranip",
+            "second_nearest_m": 845.1,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 15,
+          "seq": 2449,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.056253059767187,
+          "lon": 72.56234974600375,
+          "accuracy_m": 32.7,
+          "elapsed_ns": 1870224615039,
+          "obs_rt_ns": 9383305465329,
+          "obs_ms": 1796794005989,
+          "obs_ist": "10:56:45",
+          "matched": {
+            "station_id": "ns-vijay-nagar",
+            "station_name": "Vijay Nagar",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.05618,
+            "db_lon": 72.56239,
+            "offset_m": 9.1,
+            "offset_bearing_deg": 333.1,
+            "second_nearest_name": "Usmanpura",
+            "second_nearest_m": 1171.4,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 16,
+          "seq": 2591,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.04640470072627,
+          "lon": 72.564911339432,
+          "accuracy_m": 11.2,
+          "elapsed_ns": 1978224503776,
+          "obs_rt_ns": 9491305354066,
+          "obs_ms": 1796794113989,
+          "obs_ist": "10:58:33",
+          "matched": {
+            "station_id": "ns-usmanpura",
+            "station_name": "Usmanpura",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.046,
+            "db_lon": 72.56498,
+            "offset_m": 45.5,
+            "offset_bearing_deg": 351.1,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 800.0,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 17,
+          "seq": 2754,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.03737307433039,
+          "lon": 72.56713162176311,
+          "accuracy_m": 11.2,
+          "elapsed_ns": 2103224391013,
+          "obs_rt_ns": 9616305241303,
+          "obs_ms": 1796794238989,
+          "obs_ist": "11:00:38",
+          "matched": {
+            "station_id": "int-old-high-court",
+            "station_name": "Old High Court",
+            "line_codes": [
+              "RED",
+              "BLUE"
+            ],
+            "corridors": [
+              "North-South",
+              "East-West"
+            ],
+            "db_lat": 23.03733,
+            "db_lon": 72.56704,
+            "offset_m": 10.5,
+            "offset_bearing_deg": 62.9,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 626.8,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 18,
+          "seq": 2953,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.02718084771186,
+          "lon": 72.56896323524415,
+          "accuracy_m": 11.7,
+          "elapsed_ns": 2256224330431,
+          "obs_rt_ns": 9769305180721,
+          "obs_ms": 1796794391988,
+          "obs_ist": "11:03:11",
+          "matched": {
+            "station_id": "ns-gandhigram",
+            "station_name": "Gandhigram",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.02667,
+            "db_lon": 72.5689,
+            "offset_m": 57.2,
+            "offset_bearing_deg": 6.5,
+            "second_nearest_name": "Old High Court",
+            "second_nearest_m": 1145.6,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 19,
+          "seq": 3160,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.018460148014128,
+          "lon": 72.56241763941944,
+          "accuracy_m": 12.2,
+          "elapsed_ns": 2414224186786,
+          "obs_rt_ns": 9927305037076,
+          "obs_ms": 1796794549988,
+          "obs_ist": "11:05:49",
+          "matched": {
+            "station_id": "ns-paldi",
+            "station_name": "Paldi",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.01846,
+            "db_lon": 72.56216,
+            "offset_m": 26.4,
+            "offset_bearing_deg": 90.0,
+            "second_nearest_name": "Gandhigram",
+            "second_nearest_m": 1128.5,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 20,
+          "seq": 3363,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.01364017650485,
+          "lon": 72.54929015412927,
+          "accuracy_m": 22.4,
+          "elapsed_ns": 2569224002438,
+          "obs_rt_ns": 10082304852728,
+          "obs_ms": 1796794704988,
+          "obs_ist": "11:08:24",
+          "matched": {
+            "station_id": "ns-shreyas",
+            "station_name": "Shreyas",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.01364,
+            "db_lon": 72.54944,
+            "offset_m": 15.3,
+            "offset_bearing_deg": 270.1,
+            "second_nearest_name": "Rajiv Nagar",
+            "second_nearest_m": 1344.4,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 21,
+          "seq": 3536,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.009739783592522,
+          "lon": 72.53676809370518,
+          "accuracy_m": 17.9,
+          "elapsed_ns": 2702223736200,
+          "obs_rt_ns": 10215304586490,
+          "obs_ms": 1796794837988,
+          "obs_ist": "11:10:37",
+          "matched": {
+            "station_id": "ns-rajiv",
+            "station_name": "Rajiv Nagar",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.00973,
+            "db_lon": 72.53686,
+            "offset_m": 9.5,
+            "offset_bearing_deg": 276.6,
+            "second_nearest_name": "Jivraj Park",
+            "second_nearest_m": 573.0,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 22,
+          "seq": 3737,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.005471425130963,
+          "lon": 72.53352429717779,
+          "accuracy_m": 14.8,
+          "elapsed_ns": 2853223536427,
+          "obs_rt_ns": 10366304386717,
+          "obs_ms": 1796794988988,
+          "obs_ist": "11:13:08",
+          "matched": {
+            "station_id": "ns-jivraj",
+            "station_name": "Jivraj Park",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.00551,
+            "db_lon": 72.53357,
+            "offset_m": 6.3,
+            "offset_bearing_deg": 227.5,
+            "second_nearest_name": "Rajiv Nagar",
+            "second_nearest_m": 583.8,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 23,
+          "seq": 3859,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 22.997995312325656,
+          "lon": 72.53717830404639,
+          "accuracy_m": 10.7,
+          "elapsed_ns": 2944223413363,
+          "obs_rt_ns": 10457304263653,
+          "obs_ms": 1796795079987,
+          "obs_ist": "11:14:39",
+          "matched": {
+            "station_id": "ns-apmc",
+            "station_name": "APMC",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 22.99773,
+            "db_lon": 72.53725,
+            "offset_m": 30.4,
+            "offset_bearing_deg": 346.0,
+            "second_nearest_name": "Jivraj Park",
+            "second_nearest_m": 913.6,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 24,
+          "seq": 3977,
+          "type": "manual_marker",
+          "method": "manual_press",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 22.9977496387437,
+          "lon": 72.5373112410307,
+          "accuracy_m": 6.6,
+          "elapsed_ns": 3034990747618,
+          "obs_rt_ns": 10548071597908,
+          "obs_ms": 1796795170755,
+          "obs_ist": "11:16:10",
+          "matched": {
+            "station_id": "ns-apmc",
+            "station_name": "APMC",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 22.99773,
+            "db_lon": 72.53725,
+            "offset_m": 6.6,
+            "offset_bearing_deg": 70.8,
+            "second_nearest_name": "Jivraj Park",
+            "second_nearest_m": 944.1,
+            "within_50m_geofence": true
+          }
+        }
+      ],
+      "hops": [
+        {
+          "from_idx": 1,
+          "to_idx": 2,
+          "from_station": "GNLU",
+          "from_id": "int-gnlu",
+          "to_station": "Koba Gam",
+          "to_id": "p2-koba-gam",
+          "from_type": "manual_marker",
+          "to_type": "possible_stop",
+          "from_lat": 23.154303054325283,
+          "from_lon": 72.64742036350071,
+          "to_lat": 23.14757934305817,
+          "to_lon": 72.64391262084246,
+          "from_db_lat": 23.1544,
+          "from_db_lon": 72.6474,
+          "to_db_lat": 23.14655,
+          "to_db_lon": 72.6412,
+          "duration_s": 73.0,
+          "gps_dist_m": 829.2,
+          "db_dist_m": 1078.8,
+          "avg_speed_kmh": 40.9,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 2,
+          "to_idx": 3,
+          "from_station": "Koba Gam",
+          "from_id": "p2-koba-gam",
+          "to_station": "Juna Koba",
+          "to_id": "p2-juna-koba",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.14757934305817,
+          "from_lon": 72.64391262084246,
+          "to_lat": 23.141908566467464,
+          "to_lon": 72.63859086669981,
+          "from_db_lat": 23.14655,
+          "from_db_lon": 72.6412,
+          "to_db_lat": 23.14182,
+          "to_db_lon": 72.63361,
+          "duration_s": 105.0,
+          "gps_dist_m": 832.9,
+          "db_dist_m": 937.5,
+          "avg_speed_kmh": 28.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 3,
+          "to_idx": 4,
+          "from_station": "Juna Koba",
+          "from_id": "p2-juna-koba",
+          "to_station": "Koba Circle",
+          "to_id": "p2-koba-circle",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.141908566467464,
+          "from_lon": 72.63859086669981,
+          "to_lat": 23.132255505770445,
+          "to_lon": 72.63100155629218,
+          "from_db_lat": 23.14182,
+          "from_db_lon": 72.63361,
+          "to_db_lat": 23.13226,
+          "to_db_lon": 72.62849,
+          "duration_s": 176.0,
+          "gps_dist_m": 1324.5,
+          "db_dist_m": 1184.9,
+          "avg_speed_kmh": 27.1,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 4,
+          "to_idx": 5,
+          "from_station": "Koba Circle",
+          "from_id": "p2-koba-circle",
+          "to_station": "Narmada Canal",
+          "to_id": "p2-narmada-canal",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.132255505770445,
+          "from_lon": 72.63100155629218,
+          "to_lat": 23.125194548629224,
+          "to_lon": 72.62224012054503,
+          "from_db_lat": 23.13226,
+          "from_db_lon": 72.62849,
+          "to_db_lat": 23.12516,
+          "to_db_lon": 72.61957,
+          "duration_s": 115.0,
+          "gps_dist_m": 1191.3,
+          "db_dist_m": 1206.4,
+          "avg_speed_kmh": 37.3,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 5,
+          "to_idx": 6,
+          "from_station": "Narmada Canal",
+          "from_id": "p2-narmada-canal",
+          "to_station": "Tapovan Circle",
+          "to_id": "p2-tapovan",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.125194548629224,
+          "from_lon": 72.62224012054503,
+          "to_lat": 23.120189127512276,
+          "to_lon": 72.61588219553232,
+          "from_db_lat": 23.12516,
+          "from_db_lon": 72.61957,
+          "to_db_lat": 23.12013,
+          "to_db_lon": 72.61324,
+          "duration_s": 107.0,
+          "gps_dist_m": 855.9,
+          "db_dist_m": 855.5,
+          "avg_speed_kmh": 28.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 6,
+          "to_idx": 7,
+          "from_station": "Tapovan Circle",
+          "from_id": "p2-tapovan",
+          "to_station": "Vishwakarma College",
+          "to_id": "p2-vishwakarma",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.120189127512276,
+          "from_lon": 72.61588219553232,
+          "to_lat": 23.11440020799637,
+          "to_lon": 72.60865255258977,
+          "from_db_lat": 23.12013,
+          "from_db_lon": 72.61324,
+          "to_db_lat": 23.11447,
+          "to_db_lon": 72.60613,
+          "duration_s": 102.0,
+          "gps_dist_m": 980.3,
+          "db_dist_m": 961.7,
+          "avg_speed_kmh": 34.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 7,
+          "to_idx": 8,
+          "from_station": "Vishwakarma College",
+          "from_id": "p2-vishwakarma",
+          "to_station": "Koteshwar Road",
+          "to_id": "p2-koteshwar",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.11440020799637,
+          "from_lon": 72.60865255258977,
+          "to_lat": 23.105922625400126,
+          "to_lon": 72.60343917645514,
+          "from_db_lat": 23.11447,
+          "from_db_lon": 72.60613,
+          "to_db_lat": 23.10595,
+          "to_db_lon": 72.60091,
+          "duration_s": 121.0,
+          "gps_dist_m": 1083.0,
+          "db_dist_m": 1087.4,
+          "avg_speed_kmh": 32.2,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 8,
+          "to_idx": 9,
+          "from_station": "Koteshwar Road",
+          "from_id": "p2-koteshwar",
+          "to_station": "Motera Stadium",
+          "to_id": "int-motera-stadium",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.105922625400126,
+          "from_lon": 72.60343917645514,
+          "to_lat": 23.09674951247871,
+          "to_lon": 72.59672191925347,
+          "from_db_lat": 23.10595,
+          "from_db_lon": 72.60091,
+          "to_db_lat": 23.09654,
+          "to_db_lon": 72.60071,
+          "duration_s": 154.0,
+          "gps_dist_m": 1229.8,
+          "db_dist_m": 1046.5,
+          "avg_speed_kmh": 28.7,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 9,
+          "to_idx": 10,
+          "from_station": "Motera Stadium",
+          "from_id": "int-motera-stadium",
+          "to_station": "Sabarmati",
+          "to_id": "ns-sabarmati",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.09674951247871,
+          "from_lon": 72.59672191925347,
+          "to_lat": 23.08559977915138,
+          "to_lon": 72.59222620166838,
+          "from_db_lat": 23.09654,
+          "from_db_lon": 72.60071,
+          "to_db_lat": 23.08564,
+          "to_db_lon": 72.59228,
+          "duration_s": 160.0,
+          "gps_dist_m": 1322.3,
+          "db_dist_m": 1487.5,
+          "avg_speed_kmh": 29.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 10,
+          "to_idx": 11,
+          "from_station": "Sabarmati",
+          "from_id": "ns-sabarmati",
+          "to_station": "AEC",
+          "to_id": "ns-aec",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.08559977915138,
+          "from_lon": 72.59222620166838,
+          "to_lat": 23.075166237540543,
+          "to_lon": 72.59329481050372,
+          "from_db_lat": 23.08564,
+          "from_db_lon": 72.59228,
+          "to_db_lat": 23.07511,
+          "to_db_lon": 72.59321,
+          "duration_s": 185.0,
+          "gps_dist_m": 1165.3,
+          "db_dist_m": 1174.7,
+          "avg_speed_kmh": 22.7,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 11,
+          "to_idx": 12,
+          "from_station": "AEC",
+          "from_id": "ns-aec",
+          "to_station": "Sabarmati Railway Station",
+          "to_id": "ns-sabarmati-rly",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.075166237540543,
+          "from_lon": 72.59329481050372,
+          "to_lat": 23.069757060147822,
+          "to_lon": 72.58657713420689,
+          "from_db_lat": 23.07511,
+          "from_db_lon": 72.59321,
+          "to_db_lat": 23.0695,
+          "to_db_lon": 72.5863,
+          "duration_s": 146.0,
+          "gps_dist_m": 913.3,
+          "db_dist_m": 942.8,
+          "avg_speed_kmh": 22.5,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 12,
+          "to_idx": 13,
+          "from_station": "Sabarmati Railway Station",
+          "from_id": "ns-sabarmati-rly",
+          "to_station": "Ranip",
+          "to_id": "ns-ranip",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.069757060147822,
+          "from_lon": 72.58657713420689,
+          "to_lat": 23.067753072828054,
+          "to_lon": 72.57408315315843,
+          "from_db_lat": 23.0695,
+          "from_db_lon": 72.5863,
+          "to_db_lat": 23.06774,
+          "to_db_lon": 72.5741,
+          "duration_s": 142.0,
+          "gps_dist_m": 1297.5,
+          "db_dist_m": 1263.4,
+          "avg_speed_kmh": 32.9,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 13,
+          "to_idx": 14,
+          "from_station": "Ranip",
+          "from_id": "ns-ranip",
+          "to_station": "Vadaj",
+          "to_id": "ns-vadaj",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.067753072828054,
+          "from_lon": 72.57408315315843,
+          "to_lat": 23.067734171636403,
+          "to_lon": 72.56583946757019,
+          "from_db_lat": 23.06774,
+          "from_db_lon": 72.5741,
+          "to_db_lat": 23.06766,
+          "to_db_lon": 72.5658,
+          "duration_s": 107.0,
+          "gps_dist_m": 843.4,
+          "db_dist_m": 849.2,
+          "avg_speed_kmh": 28.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 14,
+          "to_idx": 15,
+          "from_station": "Vadaj",
+          "from_id": "ns-vadaj",
+          "to_station": "Vijay Nagar",
+          "to_id": "ns-vijay-nagar",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.067734171636403,
+          "from_lon": 72.56583946757019,
+          "to_lat": 23.056253059767187,
+          "to_lon": 72.56234974600375,
+          "from_db_lat": 23.06766,
+          "from_db_lon": 72.5658,
+          "to_db_lat": 23.05618,
+          "to_db_lon": 72.56239,
+          "duration_s": 168.0,
+          "gps_dist_m": 1325.6,
+          "db_dist_m": 1323.3,
+          "avg_speed_kmh": 28.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 15,
+          "to_idx": 16,
+          "from_station": "Vijay Nagar",
+          "from_id": "ns-vijay-nagar",
+          "to_station": "Usmanpura",
+          "to_id": "ns-usmanpura",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.056253059767187,
+          "from_lon": 72.56234974600375,
+          "to_lat": 23.04640470072627,
+          "to_lon": 72.564911339432,
+          "from_db_lat": 23.05618,
+          "from_db_lon": 72.56239,
+          "to_db_lat": 23.046,
+          "to_db_lon": 72.56498,
+          "duration_s": 108.0,
+          "gps_dist_m": 1126.0,
+          "db_dist_m": 1162.6,
+          "avg_speed_kmh": 37.5,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 16,
+          "to_idx": 17,
+          "from_station": "Usmanpura",
+          "from_id": "ns-usmanpura",
+          "to_station": "Old High Court",
+          "to_id": "int-old-high-court",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.04640470072627,
+          "from_lon": 72.564911339432,
+          "to_lat": 23.03737307433039,
+          "to_lon": 72.56713162176311,
+          "from_db_lat": 23.046,
+          "from_db_lon": 72.56498,
+          "to_db_lat": 23.03733,
+          "to_db_lon": 72.56704,
+          "duration_s": 125.0,
+          "gps_dist_m": 1029.6,
+          "db_dist_m": 986.8,
+          "avg_speed_kmh": 29.7,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 17,
+          "to_idx": 18,
+          "from_station": "Old High Court",
+          "from_id": "int-old-high-court",
+          "to_station": "Gandhigram",
+          "to_id": "ns-gandhigram",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.03737307433039,
+          "from_lon": 72.56713162176311,
+          "to_lat": 23.02718084771186,
+          "to_lon": 72.56896323524415,
+          "from_db_lat": 23.03733,
+          "from_db_lon": 72.56704,
+          "to_db_lat": 23.02667,
+          "to_db_lon": 72.5689,
+          "duration_s": 153.0,
+          "gps_dist_m": 1148.7,
+          "db_dist_m": 1200.5,
+          "avg_speed_kmh": 27.0,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 18,
+          "to_idx": 19,
+          "from_station": "Gandhigram",
+          "from_id": "ns-gandhigram",
+          "to_station": "Paldi",
+          "to_id": "ns-paldi",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.02718084771186,
+          "from_lon": 72.56896323524415,
+          "to_lat": 23.018460148014128,
+          "to_lon": 72.56241763941944,
+          "from_db_lat": 23.02667,
+          "from_db_lon": 72.5689,
+          "to_db_lat": 23.01846,
+          "to_db_lon": 72.56216,
+          "duration_s": 158.0,
+          "gps_dist_m": 1178.6,
+          "db_dist_m": 1144.2,
+          "avg_speed_kmh": 26.9,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 19,
+          "to_idx": 20,
+          "from_station": "Paldi",
+          "from_id": "ns-paldi",
+          "to_station": "Shreyas",
+          "to_id": "ns-shreyas",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.018460148014128,
+          "from_lon": 72.56241763941944,
+          "to_lat": 23.01364017650485,
+          "to_lon": 72.54929015412927,
+          "from_db_lat": 23.01846,
+          "from_db_lon": 72.56216,
+          "to_db_lat": 23.01364,
+          "to_db_lon": 72.54944,
+          "duration_s": 155.0,
+          "gps_dist_m": 1446.5,
+          "db_dist_m": 1407.8,
+          "avg_speed_kmh": 33.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 20,
+          "to_idx": 21,
+          "from_station": "Shreyas",
+          "from_id": "ns-shreyas",
+          "to_station": "Rajiv Nagar",
+          "to_id": "ns-rajiv",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.01364017650485,
+          "from_lon": 72.54929015412927,
+          "to_lat": 23.009739783592522,
+          "to_lon": 72.53676809370518,
+          "from_db_lat": 23.01364,
+          "from_db_lon": 72.54944,
+          "to_db_lat": 23.00973,
+          "to_db_lon": 72.53686,
+          "duration_s": 133.0,
+          "gps_dist_m": 1353.0,
+          "db_dist_m": 1358.9,
+          "avg_speed_kmh": 36.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 21,
+          "to_idx": 22,
+          "from_station": "Rajiv Nagar",
+          "from_id": "ns-rajiv",
+          "to_station": "Jivraj Park",
+          "to_id": "ns-jivraj",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.009739783592522,
+          "from_lon": 72.53676809370518,
+          "to_lat": 23.005471425130963,
+          "to_lon": 72.53352429717779,
+          "from_db_lat": 23.00973,
+          "from_db_lon": 72.53686,
+          "to_db_lat": 23.00551,
+          "to_db_lon": 72.53357,
+          "duration_s": 151.0,
+          "gps_dist_m": 579.2,
+          "db_dist_m": 577.6,
+          "avg_speed_kmh": 13.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 22,
+          "to_idx": 23,
+          "from_station": "Jivraj Park",
+          "from_id": "ns-jivraj",
+          "to_station": "APMC",
+          "to_id": "ns-apmc",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.005471425130963,
+          "from_lon": 72.53352429717779,
+          "to_lat": 22.997995312325656,
+          "to_lon": 72.53717830404639,
+          "from_db_lat": 23.00551,
+          "from_db_lon": 72.53357,
+          "to_db_lat": 22.99773,
+          "to_db_lon": 72.53725,
+          "duration_s": 91.0,
+          "gps_dist_m": 911.6,
+          "db_dist_m": 943.5,
+          "avg_speed_kmh": 36.1,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 23,
+          "to_idx": 24,
+          "from_station": "APMC",
+          "from_id": "ns-apmc",
+          "to_station": "APMC",
+          "to_id": "ns-apmc",
+          "from_type": "possible_stop",
+          "to_type": "manual_marker",
+          "from_lat": 22.997995312325656,
+          "from_lon": 72.53717830404639,
+          "to_lat": 22.9977496387437,
+          "to_lon": 72.5373112410307,
+          "from_db_lat": 22.99773,
+          "from_db_lon": 72.53725,
+          "to_db_lat": 22.99773,
+          "to_db_lon": 72.53725,
+          "duration_s": 90.8,
+          "gps_dist_m": 30.5,
+          "db_dist_m": 0.0,
+          "avg_speed_kmh": 1.2,
+          "same_station": true,
+          "is_post_trip_outlier": false
+        }
+      ]
+    },
+    {
+      "trip_id": "apmc-old_highcourt",
+      "folder": "apmc-old highcourt",
+      "label": "APMC \u2192 Old High Court",
+      "corridor": "North-South (Phase 1)",
+      "start_station_label": "apmc",
+      "start_time_ist": "11:23:22",
+      "end_time_ist": "11:38:02",
+      "total_duration_s": 880.7,
+      "start_to_first_coord_s": 4.2,
+      "events": [
+        {
+          "idx": 0,
+          "seq": 1,
+          "type": "session_started",
+          "method": "",
+          "review_state": "unreviewed",
+          "coordinate_status": "missing",
+          "start_station_label": "apmc",
+          "lat": null,
+          "lon": null,
+          "accuracy_m": null,
+          "elapsed_ns": 0,
+          "obs_rt_ns": 10979616803884,
+          "obs_ms": 1796795602300,
+          "obs_ist": "11:23:22",
+          "matched": null
+        },
+        {
+          "idx": 1,
+          "seq": 4,
+          "type": "manual_marker",
+          "method": "manual_press",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 22.9981039,
+          "lon": 72.5365664,
+          "accuracy_m": 64.8,
+          "elapsed_ns": 4156787344,
+          "obs_rt_ns": 10983773591228,
+          "obs_ms": 1796795606457,
+          "obs_ist": "11:23:26",
+          "matched": {
+            "station_id": "ns-apmc",
+            "station_name": "APMC",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 22.99773,
+            "db_lon": 72.53725,
+            "offset_m": 81.4,
+            "offset_bearing_deg": 300.7,
+            "second_nearest_name": "Jivraj Park",
+            "second_nearest_m": 878.8,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 2,
+          "seq": 255,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.005623891949654,
+          "lon": 72.5335166696459,
+          "accuracy_m": 43.9,
+          "elapsed_ns": 185686453944,
+          "obs_rt_ns": 11165303257828,
+          "obs_ms": 1796795787986,
+          "obs_ist": "11:26:27",
+          "matched": {
+            "station_id": "ns-jivraj",
+            "station_name": "Jivraj Park",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.00551,
+            "db_lon": 72.53357,
+            "offset_m": 13.8,
+            "offset_bearing_deg": 336.7,
+            "second_nearest_name": "Rajiv Nagar",
+            "second_nearest_m": 570.6,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 3,
+          "seq": 454,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.00978391431272,
+          "lon": 72.53700572066009,
+          "accuracy_m": 27.6,
+          "elapsed_ns": 337686223261,
+          "obs_rt_ns": 11317303027145,
+          "obs_ms": 1796795939987,
+          "obs_ist": "11:28:59",
+          "matched": {
+            "station_id": "ns-rajiv",
+            "station_name": "Rajiv Nagar",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.00973,
+            "db_lon": 72.53686,
+            "offset_m": 16.1,
+            "offset_bearing_deg": 68.1,
+            "second_nearest_name": "Jivraj Park",
+            "second_nearest_m": 591.2,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 4,
+          "seq": 617,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.013627184554935,
+          "lon": 72.54949433729053,
+          "accuracy_m": 15.8,
+          "elapsed_ns": 462686108954,
+          "obs_rt_ns": 11442302912838,
+          "obs_ms": 1796796064987,
+          "obs_ist": "11:31:04",
+          "matched": {
+            "station_id": "ns-shreyas",
+            "station_name": "Shreyas",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.01364,
+            "db_lon": 72.54944,
+            "offset_m": 5.7,
+            "offset_bearing_deg": 104.4,
+            "second_nearest_name": "Rajiv Nagar",
+            "second_nearest_m": 1363.8,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 5,
+          "seq": 800,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.018740522675216,
+          "lon": 72.5626559369266,
+          "accuracy_m": 14.8,
+          "elapsed_ns": 602685891633,
+          "obs_rt_ns": 11582302695517,
+          "obs_ms": 1796796204986,
+          "obs_ist": "11:33:24",
+          "matched": {
+            "station_id": "ns-paldi",
+            "station_name": "Paldi",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.01846,
+            "db_lon": 72.56216,
+            "offset_m": 59.6,
+            "offset_bearing_deg": 58.4,
+            "second_nearest_name": "Gandhigram",
+            "second_nearest_m": 1088.9,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 6,
+          "seq": 1001,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.027336206287146,
+          "lon": 72.56895359605551,
+          "accuracy_m": 45.4,
+          "elapsed_ns": 756685671041,
+          "obs_rt_ns": 11736302474925,
+          "obs_ms": 1796796358986,
+          "obs_ist": "11:35:58",
+          "matched": {
+            "station_id": "ns-gandhigram",
+            "station_name": "Gandhigram",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.02667,
+            "db_lon": 72.5689,
+            "offset_m": 74.3,
+            "offset_bearing_deg": 4.2,
+            "second_nearest_name": "Old High Court",
+            "second_nearest_m": 1128.4,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 7,
+          "seq": 1165,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.037509405985475,
+          "lon": 72.56688066758215,
+          "accuracy_m": 16.3,
+          "elapsed_ns": 880685446183,
+          "obs_rt_ns": 11860302250067,
+          "obs_ms": 1796796482986,
+          "obs_ist": "11:38:02",
+          "matched": {
+            "station_id": "int-old-high-court",
+            "station_name": "Old High Court",
+            "line_codes": [
+              "RED",
+              "BLUE"
+            ],
+            "corridors": [
+              "North-South",
+              "East-West"
+            ],
+            "db_lat": 23.03733,
+            "db_lon": 72.56704,
+            "offset_m": 25.8,
+            "offset_bearing_deg": 320.7,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 597.1,
+            "within_50m_geofence": true
+          }
+        }
+      ],
+      "hops": [
+        {
+          "from_idx": 1,
+          "to_idx": 2,
+          "from_station": "APMC",
+          "from_id": "ns-apmc",
+          "to_station": "Jivraj Park",
+          "to_id": "ns-jivraj",
+          "from_type": "manual_marker",
+          "to_type": "possible_stop",
+          "from_lat": 22.9981039,
+          "from_lon": 72.5365664,
+          "to_lat": 23.005623891949654,
+          "to_lon": 72.5335166696459,
+          "from_db_lat": 22.99773,
+          "from_db_lon": 72.53725,
+          "to_db_lat": 23.00551,
+          "to_db_lon": 72.53357,
+          "duration_s": 181.5,
+          "gps_dist_m": 892.5,
+          "db_dist_m": 943.5,
+          "avg_speed_kmh": 17.7,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 2,
+          "to_idx": 3,
+          "from_station": "Jivraj Park",
+          "from_id": "ns-jivraj",
+          "to_station": "Rajiv Nagar",
+          "to_id": "ns-rajiv",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.005623891949654,
+          "from_lon": 72.5335166696459,
+          "to_lat": 23.00978391431272,
+          "to_lon": 72.53700572066009,
+          "from_db_lat": 23.00551,
+          "from_db_lon": 72.53357,
+          "to_db_lat": 23.00973,
+          "to_db_lon": 72.53686,
+          "duration_s": 152.0,
+          "gps_dist_m": 584.4,
+          "db_dist_m": 577.6,
+          "avg_speed_kmh": 13.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 3,
+          "to_idx": 4,
+          "from_station": "Rajiv Nagar",
+          "from_id": "ns-rajiv",
+          "to_station": "Shreyas",
+          "to_id": "ns-shreyas",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.00978391431272,
+          "from_lon": 72.53700572066009,
+          "to_lat": 23.013627184554935,
+          "to_lon": 72.54949433729053,
+          "from_db_lat": 23.00973,
+          "from_db_lon": 72.53686,
+          "to_db_lat": 23.01364,
+          "to_db_lon": 72.54944,
+          "duration_s": 125.0,
+          "gps_dist_m": 1347.7,
+          "db_dist_m": 1358.9,
+          "avg_speed_kmh": 38.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 4,
+          "to_idx": 5,
+          "from_station": "Shreyas",
+          "from_id": "ns-shreyas",
+          "to_station": "Paldi",
+          "to_id": "ns-paldi",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.013627184554935,
+          "from_lon": 72.54949433729053,
+          "to_lat": 23.018740522675216,
+          "to_lon": 72.5626559369266,
+          "from_db_lat": 23.01364,
+          "from_db_lon": 72.54944,
+          "to_db_lat": 23.01846,
+          "to_db_lon": 72.56216,
+          "duration_s": 140.0,
+          "gps_dist_m": 1462.1,
+          "db_dist_m": 1407.8,
+          "avg_speed_kmh": 37.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 5,
+          "to_idx": 6,
+          "from_station": "Paldi",
+          "from_id": "ns-paldi",
+          "to_station": "Gandhigram",
+          "to_id": "ns-gandhigram",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.018740522675216,
+          "from_lon": 72.5626559369266,
+          "to_lat": 23.027336206287146,
+          "to_lon": 72.56895359605551,
+          "from_db_lat": 23.01846,
+          "from_db_lon": 72.56216,
+          "to_db_lat": 23.02667,
+          "to_db_lon": 72.5689,
+          "duration_s": 154.0,
+          "gps_dist_m": 1152.8,
+          "db_dist_m": 1144.2,
+          "avg_speed_kmh": 26.9,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 6,
+          "to_idx": 7,
+          "from_station": "Gandhigram",
+          "from_id": "ns-gandhigram",
+          "to_station": "Old High Court",
+          "to_id": "int-old-high-court",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.027336206287146,
+          "from_lon": 72.56895359605551,
+          "to_lat": 23.037509405985475,
+          "to_lon": 72.56688066758215,
+          "from_db_lat": 23.02667,
+          "from_db_lon": 72.5689,
+          "to_db_lat": 23.03733,
+          "to_db_lon": 72.56704,
+          "duration_s": 124.0,
+          "gps_dist_m": 1150.9,
+          "db_dist_m": 1200.5,
+          "avg_speed_kmh": 33.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        }
+      ]
+    },
+    {
+      "trip_id": "old_highcourt-thaltej_gam",
+      "folder": "old highcourt to thaltej gam",
+      "label": "Old High Court \u2192 Thaltej Gam",
+      "corridor": "East-West",
+      "start_station_label": "old highcourt",
+      "start_time_ist": "11:42:15",
+      "end_time_ist": "11:57:16",
+      "total_duration_s": 901.2,
+      "start_to_first_coord_s": 126.2,
+      "events": [
+        {
+          "idx": 0,
+          "seq": 1,
+          "type": "session_started",
+          "method": "",
+          "review_state": "unreviewed",
+          "coordinate_status": "missing",
+          "start_station_label": "old highcourt",
+          "lat": null,
+          "lon": null,
+          "accuracy_m": null,
+          "elapsed_ns": 0,
+          "obs_rt_ns": 12113101639353,
+          "obs_ms": 1796796735785,
+          "obs_ist": "11:42:15",
+          "matched": null
+        },
+        {
+          "idx": 1,
+          "seq": 3,
+          "type": "manual_marker",
+          "method": "manual_press",
+          "review_state": "unreviewed",
+          "coordinate_status": "missing",
+          "start_station_label": "",
+          "lat": null,
+          "lon": null,
+          "accuracy_m": null,
+          "elapsed_ns": 1187242812,
+          "obs_rt_ns": 12114288882165,
+          "obs_ms": 1796796736972,
+          "obs_ist": "11:42:16",
+          "matched": null
+        },
+        {
+          "idx": 2,
+          "seq": 121,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.039853405207396,
+          "lon": 72.56151465699077,
+          "accuracy_m": 64.3,
+          "elapsed_ns": 126200066824,
+          "obs_rt_ns": 12239301706177,
+          "obs_ms": 1796796861985,
+          "obs_ist": "11:44:21",
+          "matched": {
+            "station_id": "ew-sp-stadium",
+            "station_name": "SP Stadium",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.03987,
+            "db_lon": 72.56164,
+            "offset_m": 13.0,
+            "offset_bearing_deg": 261.8,
+            "second_nearest_name": "Old High Court",
+            "second_nearest_m": 631.2,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 3,
+          "seq": 322,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.04082998074591,
+          "lon": 72.55282966420054,
+          "accuracy_m": 35.2,
+          "elapsed_ns": 281199845338,
+          "obs_rt_ns": 12394301484691,
+          "obs_ms": 1796797016985,
+          "obs_ist": "11:46:56",
+          "matched": {
+            "station_id": "ew-commerce-six",
+            "station_name": "Commerce Six Road",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.0407,
+            "db_lon": 72.55302,
+            "offset_m": 24.3,
+            "offset_bearing_deg": 306.6,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 907.8,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 4,
+          "seq": 451,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.0450008995831,
+          "lon": 72.54334126599133,
+          "accuracy_m": 55.1,
+          "elapsed_ns": 380199709101,
+          "obs_rt_ns": 12493301348454,
+          "obs_ms": 1796797115985,
+          "obs_ist": "11:48:35",
+          "matched": {
+            "station_id": "ew-gujarat-univ",
+            "station_name": "Gujarat University",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04486,
+            "db_lon": 72.54361,
+            "offset_m": 31.6,
+            "offset_bearing_deg": 299.7,
+            "second_nearest_name": "Gurukul Road",
+            "second_nearest_m": 866.1,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 5,
+          "seq": 619,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.04594193585217,
+          "lon": 72.53467882052064,
+          "accuracy_m": 60.2,
+          "elapsed_ns": 508199617004,
+          "obs_rt_ns": 12621301256357,
+          "obs_ms": 1796797243985,
+          "obs_ist": "11:50:43",
+          "matched": {
+            "station_id": "ew-gurukul",
+            "station_name": "Gurukul Road",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04587,
+            "db_lon": 72.53493,
+            "offset_m": 26.9,
+            "offset_bearing_deg": 287.3,
+            "second_nearest_name": "Gujarat University",
+            "second_nearest_m": 921.7,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 6,
+          "seq": 754,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.048304836265743,
+          "lon": 72.52423781901598,
+          "accuracy_m": 43.9,
+          "elapsed_ns": 610199467570,
+          "obs_rt_ns": 12723301106923,
+          "obs_ms": 1796797345985,
+          "obs_ist": "11:52:25",
+          "matched": {
+            "station_id": "ew-doordarshan",
+            "station_name": "Doordarshan Kendra",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04817,
+            "db_lon": 72.52447,
+            "offset_m": 28.1,
+            "offset_bearing_deg": 302.3,
+            "second_nearest_name": "Thaltej",
+            "second_nearest_m": 836.8,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 7,
+          "seq": 896,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.04977552499622,
+          "lon": 72.51621239818633,
+          "accuracy_m": 25.0,
+          "elapsed_ns": 717199312841,
+          "obs_rt_ns": 12830300952194,
+          "obs_ms": 1796797452985,
+          "obs_ist": "11:54:12",
+          "matched": {
+            "station_id": "ew-thaltej",
+            "station_name": "Thaltej",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04974,
+            "db_lon": 72.51621,
+            "offset_m": 4.0,
+            "offset_bearing_deg": 3.6,
+            "second_nearest_name": "Thaltej Gam",
+            "second_nearest_m": 863.5,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 8,
+          "seq": 1137,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.05033120326698,
+          "lon": 72.50735230743885,
+          "accuracy_m": 13.3,
+          "elapsed_ns": 901199670786,
+          "obs_rt_ns": 13014301310139,
+          "obs_ms": 1796797636985,
+          "obs_ist": "11:57:16",
+          "matched": {
+            "station_id": "ew-thaltej-gam",
+            "station_name": "Thaltej Gam",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.0504,
+            "db_lon": 72.5078,
+            "offset_m": 46.4,
+            "offset_bearing_deg": 260.5,
+            "second_nearest_name": "Thaltej",
+            "second_nearest_m": 908.7,
+            "within_50m_geofence": true
+          }
+        }
+      ],
+      "hops": [
+        {
+          "from_idx": 2,
+          "to_idx": 3,
+          "from_station": "SP Stadium",
+          "from_id": "ew-sp-stadium",
+          "to_station": "Commerce Six Road",
+          "to_id": "ew-commerce-six",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.039853405207396,
+          "from_lon": 72.56151465699077,
+          "to_lat": 23.04082998074591,
+          "to_lon": 72.55282966420054,
+          "from_db_lat": 23.03987,
+          "from_db_lon": 72.56164,
+          "to_db_lat": 23.0407,
+          "to_db_lon": 72.55302,
+          "duration_s": 155.0,
+          "gps_dist_m": 895.3,
+          "db_dist_m": 886.9,
+          "avg_speed_kmh": 20.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 3,
+          "to_idx": 4,
+          "from_station": "Commerce Six Road",
+          "from_id": "ew-commerce-six",
+          "to_station": "Gujarat University",
+          "to_id": "ew-gujarat-univ",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.04082998074591,
+          "from_lon": 72.55282966420054,
+          "to_lat": 23.0450008995831,
+          "to_lon": 72.54334126599133,
+          "from_db_lat": 23.0407,
+          "from_db_lon": 72.55302,
+          "to_db_lat": 23.04486,
+          "to_db_lon": 72.54361,
+          "duration_s": 99.0,
+          "gps_dist_m": 1076.0,
+          "db_dist_m": 1068.2,
+          "avg_speed_kmh": 39.1,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 4,
+          "to_idx": 5,
+          "from_station": "Gujarat University",
+          "from_id": "ew-gujarat-univ",
+          "to_station": "Gurukul Road",
+          "to_id": "ew-gurukul",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.0450008995831,
+          "from_lon": 72.54334126599133,
+          "to_lat": 23.04594193585217,
+          "to_lon": 72.53467882052064,
+          "from_db_lat": 23.04486,
+          "from_db_lon": 72.54361,
+          "to_db_lat": 23.04587,
+          "to_db_lon": 72.53493,
+          "duration_s": 128.0,
+          "gps_dist_m": 892.5,
+          "db_dist_m": 895.2,
+          "avg_speed_kmh": 25.1,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 5,
+          "to_idx": 6,
+          "from_station": "Gurukul Road",
+          "from_id": "ew-gurukul",
+          "to_station": "Doordarshan Kendra",
+          "to_id": "ew-doordarshan",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.04594193585217,
+          "from_lon": 72.53467882052064,
+          "to_lat": 23.048304836265743,
+          "to_lon": 72.52423781901598,
+          "from_db_lat": 23.04587,
+          "from_db_lon": 72.53493,
+          "to_db_lat": 23.04817,
+          "to_db_lon": 72.52447,
+          "duration_s": 102.0,
+          "gps_dist_m": 1100.2,
+          "db_dist_m": 1100.4,
+          "avg_speed_kmh": 38.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 6,
+          "to_idx": 7,
+          "from_station": "Doordarshan Kendra",
+          "from_id": "ew-doordarshan",
+          "to_station": "Thaltej",
+          "to_id": "ew-thaltej",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.048304836265743,
+          "from_lon": 72.52423781901598,
+          "to_lat": 23.04977552499622,
+          "to_lon": 72.51621239818633,
+          "from_db_lat": 23.04817,
+          "from_db_lon": 72.52447,
+          "to_db_lat": 23.04974,
+          "to_db_lon": 72.51621,
+          "duration_s": 107.0,
+          "gps_dist_m": 837.3,
+          "db_dist_m": 863.0,
+          "avg_speed_kmh": 28.2,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 7,
+          "to_idx": 8,
+          "from_station": "Thaltej",
+          "from_id": "ew-thaltej",
+          "to_station": "Thaltej Gam",
+          "to_id": "ew-thaltej-gam",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.04977552499622,
+          "from_lon": 72.51621239818633,
+          "to_lat": 23.05033120326698,
+          "to_lon": 72.50735230743885,
+          "from_db_lat": 23.04974,
+          "from_db_lon": 72.51621,
+          "to_db_lat": 23.0504,
+          "to_db_lon": 72.5078,
+          "duration_s": 184.0,
+          "gps_dist_m": 908.6,
+          "db_dist_m": 863.6,
+          "avg_speed_kmh": 17.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        }
+      ]
+    },
+    {
+      "trip_id": "thaltej_gam-old_highcourt",
+      "folder": "thaltej gam - old highcourt",
+      "label": "Thaltej Gam \u2192 Old High Court",
+      "corridor": "East-West",
+      "start_station_label": "thaltej gam",
+      "start_time_ist": "12:02:55",
+      "end_time_ist": "12:17:46",
+      "total_duration_s": 890.3,
+      "start_to_first_coord_s": 157.1,
+      "events": [
+        {
+          "idx": 0,
+          "seq": 1,
+          "type": "session_started",
+          "method": "",
+          "review_state": "unreviewed",
+          "coordinate_status": "missing",
+          "start_station_label": "thaltej gam",
+          "lat": null,
+          "lon": null,
+          "accuracy_m": null,
+          "elapsed_ns": 0,
+          "obs_rt_ns": 13353199067283,
+          "obs_ms": 1796797975882,
+          "obs_ist": "12:02:55",
+          "matched": null
+        },
+        {
+          "idx": 1,
+          "seq": 206,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.049742584116757,
+          "lon": 72.5161100551486,
+          "accuracy_m": 16.8,
+          "elapsed_ns": 157100856733,
+          "obs_rt_ns": 13510299924016,
+          "obs_ms": 1796798132983,
+          "obs_ist": "12:05:32",
+          "matched": {
+            "station_id": "ew-thaltej",
+            "station_name": "Thaltej",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04974,
+            "db_lon": 72.51621,
+            "offset_m": 10.2,
+            "offset_bearing_deg": 271.6,
+            "second_nearest_name": "Thaltej Gam",
+            "second_nearest_m": 853.4,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 2,
+          "seq": 373,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.048181957565248,
+          "lon": 72.5247458461672,
+          "accuracy_m": 28.6,
+          "elapsed_ns": 284100683957,
+          "obs_rt_ns": 13637299751240,
+          "obs_ms": 1796798259983,
+          "obs_ist": "12:07:39",
+          "matched": {
+            "station_id": "ew-doordarshan",
+            "station_name": "Doordarshan Kendra",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04817,
+            "db_lon": 72.52447,
+            "offset_m": 28.3,
+            "offset_bearing_deg": 87.3,
+            "second_nearest_name": "Thaltej",
+            "second_nearest_m": 890.4,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 3,
+          "seq": 533,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.045926932245493,
+          "lon": 72.53515994176269,
+          "accuracy_m": 26.0,
+          "elapsed_ns": 404100492330,
+          "obs_rt_ns": 13757299559613,
+          "obs_ms": 1796798379984,
+          "obs_ist": "12:09:39",
+          "matched": {
+            "station_id": "ew-gurukul",
+            "station_name": "Gurukul Road",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04587,
+            "db_lon": 72.53493,
+            "offset_m": 24.4,
+            "offset_bearing_deg": 74.9,
+            "second_nearest_name": "Gujarat University",
+            "second_nearest_m": 872.7,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 4,
+          "seq": 688,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.04483682382852,
+          "lon": 72.54391836002469,
+          "accuracy_m": 29.6,
+          "elapsed_ns": 519100356032,
+          "obs_rt_ns": 13872299423315,
+          "obs_ms": 1796798494983,
+          "obs_ist": "12:11:34",
+          "matched": {
+            "station_id": "ew-gujarat-univ",
+            "station_name": "Gujarat University",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.04486,
+            "db_lon": 72.54361,
+            "offset_m": 31.7,
+            "offset_bearing_deg": 94.7,
+            "second_nearest_name": "Gurukul Road",
+            "second_nearest_m": 926.8,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 5,
+          "seq": 856,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.04063241928816,
+          "lon": 72.55322294309735,
+          "accuracy_m": 43.4,
+          "elapsed_ns": 645100136937,
+          "obs_rt_ns": 13998299204220,
+          "obs_ms": 1796798620983,
+          "obs_ist": "12:13:40",
+          "matched": {
+            "station_id": "ew-commerce-six",
+            "station_name": "Commerce Six Road",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.0407,
+            "db_lon": 72.55302,
+            "offset_m": 22.1,
+            "offset_bearing_deg": 109.9,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 865.4,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 6,
+          "seq": 1021,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.039815980009735,
+          "lon": 72.56199896335602,
+          "accuracy_m": 46.9,
+          "elapsed_ns": 784099890074,
+          "obs_rt_ns": 14137298957357,
+          "obs_ms": 1796798759982,
+          "obs_ist": "12:15:59",
+          "matched": {
+            "station_id": "ew-sp-stadium",
+            "station_name": "SP Stadium",
+            "line_codes": [
+              "BLUE"
+            ],
+            "corridors": [
+              "East-West"
+            ],
+            "db_lat": 23.03987,
+            "db_lon": 72.56164,
+            "offset_m": 37.2,
+            "offset_bearing_deg": 99.3,
+            "second_nearest_name": "Old High Court",
+            "second_nearest_m": 585.2,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 7,
+          "seq": 1140,
+          "type": "manual_marker",
+          "method": "manual_press",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.0373522,
+          "lon": 72.567544,
+          "accuracy_m": 87.6,
+          "elapsed_ns": 890276102890,
+          "obs_rt_ns": 14243475170173,
+          "obs_ms": 1796798866158,
+          "obs_ist": "12:17:46",
+          "matched": {
+            "station_id": "int-old-high-court",
+            "station_name": "Old High Court",
+            "line_codes": [
+              "RED",
+              "BLUE"
+            ],
+            "corridors": [
+              "North-South",
+              "East-West"
+            ],
+            "db_lat": 23.03733,
+            "db_lon": 72.56704,
+            "offset_m": 51.6,
+            "offset_bearing_deg": 87.3,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 665.9,
+            "within_50m_geofence": false
+          }
+        }
+      ],
+      "hops": [
+        {
+          "from_idx": 1,
+          "to_idx": 2,
+          "from_station": "Thaltej",
+          "from_id": "ew-thaltej",
+          "to_station": "Doordarshan Kendra",
+          "to_id": "ew-doordarshan",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.049742584116757,
+          "from_lon": 72.5161100551486,
+          "to_lat": 23.048181957565248,
+          "to_lon": 72.5247458461672,
+          "from_db_lat": 23.04974,
+          "from_db_lon": 72.51621,
+          "to_db_lat": 23.04817,
+          "to_db_lon": 72.52447,
+          "duration_s": 127.0,
+          "gps_dist_m": 900.5,
+          "db_dist_m": 863.0,
+          "avg_speed_kmh": 25.5,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 2,
+          "to_idx": 3,
+          "from_station": "Doordarshan Kendra",
+          "from_id": "ew-doordarshan",
+          "to_station": "Gurukul Road",
+          "to_id": "ew-gurukul",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.048181957565248,
+          "from_lon": 72.5247458461672,
+          "to_lat": 23.045926932245493,
+          "to_lon": 72.53515994176269,
+          "from_db_lat": 23.04817,
+          "from_db_lon": 72.52447,
+          "to_db_lat": 23.04587,
+          "to_db_lon": 72.53493,
+          "duration_s": 120.0,
+          "gps_dist_m": 1094.7,
+          "db_dist_m": 1100.4,
+          "avg_speed_kmh": 32.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 3,
+          "to_idx": 4,
+          "from_station": "Gurukul Road",
+          "from_id": "ew-gurukul",
+          "to_station": "Gujarat University",
+          "to_id": "ew-gujarat-univ",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.045926932245493,
+          "from_lon": 72.53515994176269,
+          "to_lat": 23.04483682382852,
+          "to_lon": 72.54391836002469,
+          "from_db_lat": 23.04587,
+          "from_db_lon": 72.53493,
+          "to_db_lat": 23.04486,
+          "to_db_lon": 72.54361,
+          "duration_s": 115.0,
+          "gps_dist_m": 904.3,
+          "db_dist_m": 895.2,
+          "avg_speed_kmh": 28.3,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 4,
+          "to_idx": 5,
+          "from_station": "Gujarat University",
+          "from_id": "ew-gujarat-univ",
+          "to_station": "Commerce Six Road",
+          "to_id": "ew-commerce-six",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.04483682382852,
+          "from_lon": 72.54391836002469,
+          "to_lat": 23.04063241928816,
+          "to_lon": 72.55322294309735,
+          "from_db_lat": 23.04486,
+          "from_db_lon": 72.54361,
+          "to_db_lat": 23.0407,
+          "to_db_lon": 72.55302,
+          "duration_s": 126.0,
+          "gps_dist_m": 1060.7,
+          "db_dist_m": 1068.2,
+          "avg_speed_kmh": 30.3,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 5,
+          "to_idx": 6,
+          "from_station": "Commerce Six Road",
+          "from_id": "ew-commerce-six",
+          "to_station": "SP Stadium",
+          "to_id": "ew-sp-stadium",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.04063241928816,
+          "from_lon": 72.55322294309735,
+          "to_lat": 23.039815980009735,
+          "to_lon": 72.56199896335602,
+          "from_db_lat": 23.0407,
+          "from_db_lon": 72.55302,
+          "to_db_lat": 23.03987,
+          "to_db_lon": 72.56164,
+          "duration_s": 139.0,
+          "gps_dist_m": 902.6,
+          "db_dist_m": 886.9,
+          "avg_speed_kmh": 23.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 6,
+          "to_idx": 7,
+          "from_station": "SP Stadium",
+          "from_id": "ew-sp-stadium",
+          "to_station": "Old High Court",
+          "to_id": "int-old-high-court",
+          "from_type": "possible_stop",
+          "to_type": "manual_marker",
+          "from_lat": 23.039815980009735,
+          "from_lon": 72.56199896335602,
+          "to_lat": 23.0373522,
+          "to_lon": 72.567544,
+          "from_db_lat": 23.03987,
+          "from_db_lon": 72.56164,
+          "to_db_lat": 23.03733,
+          "to_db_lon": 72.56704,
+          "duration_s": 106.2,
+          "gps_dist_m": 630.1,
+          "db_dist_m": 620.6,
+          "avg_speed_kmh": 21.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        }
+      ]
+    },
+    {
+      "trip_id": "old_highcourt-gnlu",
+      "folder": "old highcourt to gnlu",
+      "label": "Old High Court \u2192 GNLU",
+      "corridor": "North-South (Phase 1 + Phase 2)",
+      "start_station_label": "old highcourt",
+      "start_time_ist": "12:26:28",
+      "end_time_ist": "13:12:30",
+      "total_duration_s": 2762.4,
+      "start_to_first_coord_s": 4.1,
+      "events": [
+        {
+          "idx": 0,
+          "seq": 1,
+          "type": "session_started",
+          "method": "",
+          "review_state": "unreviewed",
+          "coordinate_status": "missing",
+          "start_station_label": "old highcourt",
+          "lat": null,
+          "lon": null,
+          "accuracy_m": null,
+          "elapsed_ns": 0,
+          "obs_rt_ns": 14765939021306,
+          "obs_ms": 1796799388622,
+          "obs_ist": "12:26:28",
+          "matched": null
+        },
+        {
+          "idx": 1,
+          "seq": 6,
+          "type": "manual_marker",
+          "method": "manual_press",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.0374159,
+          "lon": 72.5670286,
+          "accuracy_m": 66.9,
+          "elapsed_ns": 4061051914,
+          "obs_rt_ns": 14770000073220,
+          "obs_ms": 1796799392683,
+          "obs_ist": "12:26:32",
+          "matched": {
+            "station_id": "int-old-high-court",
+            "station_name": "Old High Court",
+            "line_codes": [
+              "RED",
+              "BLUE"
+            ],
+            "corridors": [
+              "North-South",
+              "East-West"
+            ],
+            "db_lat": 23.03733,
+            "db_lon": 72.56704,
+            "offset_m": 9.6,
+            "offset_bearing_deg": 353.0,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 615.2,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 2,
+          "seq": 179,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.045843616127968,
+          "lon": 72.56503254175186,
+          "accuracy_m": 44.4,
+          "elapsed_ns": 136358772554,
+          "obs_rt_ns": 14902297793860,
+          "obs_ms": 1796799524981,
+          "obs_ist": "12:28:44",
+          "matched": {
+            "station_id": "ns-usmanpura",
+            "station_name": "Usmanpura",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.046,
+            "db_lon": 72.56498,
+            "offset_m": 18.2,
+            "offset_bearing_deg": 162.8,
+            "second_nearest_name": "SP Stadium",
+            "second_nearest_m": 749.5,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 3,
+          "seq": 329,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.056060736998916,
+          "lon": 72.56240892224014,
+          "accuracy_m": 37.8,
+          "elapsed_ns": 249358596193,
+          "obs_rt_ns": 15015297617499,
+          "obs_ms": 1796799637981,
+          "obs_ist": "12:30:37",
+          "matched": {
+            "station_id": "ns-vijay-nagar",
+            "station_name": "Vijay Nagar",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.05618,
+            "db_lon": 72.56239,
+            "offset_m": 13.4,
+            "offset_bearing_deg": 171.7,
+            "second_nearest_name": "Usmanpura",
+            "second_nearest_m": 1149.2,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 4,
+          "seq": 567,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.067743433639407,
+          "lon": 72.56566889584064,
+          "accuracy_m": 41.3,
+          "elapsed_ns": 429358252357,
+          "obs_rt_ns": 15195297273663,
+          "obs_ms": 1796799817981,
+          "obs_ist": "12:33:37",
+          "matched": {
+            "station_id": "ns-vadaj",
+            "station_name": "Vadaj",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.06766,
+            "db_lon": 72.5658,
+            "offset_m": 16.3,
+            "offset_bearing_deg": 304.7,
+            "second_nearest_name": "Ranip",
+            "second_nearest_m": 862.5,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 5,
+          "seq": 732,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.06771527044475,
+          "lon": 72.57403478957713,
+          "accuracy_m": 46.4,
+          "elapsed_ns": 554358053337,
+          "obs_rt_ns": 15320297074643,
+          "obs_ms": 1796799942980,
+          "obs_ist": "12:35:42",
+          "matched": {
+            "station_id": "ns-ranip",
+            "station_name": "Ranip",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.06774,
+            "db_lon": 72.5741,
+            "offset_m": 7.2,
+            "offset_bearing_deg": 247.6,
+            "second_nearest_name": "Vadaj",
+            "second_nearest_m": 842.5,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 6,
+          "seq": 903,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.069758443161845,
+          "lon": 72.58675558492541,
+          "accuracy_m": 32.1,
+          "elapsed_ns": 683357846241,
+          "obs_rt_ns": 15449296867547,
+          "obs_ms": 1796800071981,
+          "obs_ist": "12:37:51",
+          "matched": {
+            "station_id": "ns-sabarmati-rly",
+            "station_name": "Sabarmati Railway Station",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.0695,
+            "db_lon": 72.5863,
+            "offset_m": 54.8,
+            "offset_bearing_deg": 58.3,
+            "second_nearest_name": "AEC",
+            "second_nearest_m": 888.9,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 7,
+          "seq": 1321,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.085685526020825,
+          "lon": 72.5922666862607,
+          "accuracy_m": 21.4,
+          "elapsed_ns": 1001357447583,
+          "obs_rt_ns": 15767296468889,
+          "obs_ms": 1796800389980,
+          "obs_ist": "12:43:09",
+          "matched": {
+            "station_id": "ns-sabarmati",
+            "station_name": "Sabarmati",
+            "line_codes": [
+              "RED"
+            ],
+            "corridors": [
+              "North-South"
+            ],
+            "db_lat": 23.08564,
+            "db_lon": 72.59228,
+            "offset_m": 5.2,
+            "offset_bearing_deg": 344.9,
+            "second_nearest_name": "AEC",
+            "second_nearest_m": 1179.9,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 8,
+          "seq": 1555,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.096654838882387,
+          "lon": 72.59661848656833,
+          "accuracy_m": 39.8,
+          "elapsed_ns": 1178357122803,
+          "obs_rt_ns": 15944296144109,
+          "obs_ms": 1796800566979,
+          "obs_ist": "12:46:06",
+          "matched": {
+            "station_id": "int-motera-stadium",
+            "station_name": "Motera Stadium",
+            "line_codes": [
+              "RED",
+              "YELLOW"
+            ],
+            "corridors": [
+              "North-South",
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.09654,
+            "db_lon": 72.60071,
+            "offset_m": 418.7,
+            "offset_bearing_deg": 271.7,
+            "second_nearest_name": "Koteshwar Road",
+            "second_nearest_m": 1122.9,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 9,
+          "seq": 1772,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.1059213,
+          "lon": 72.6033678,
+          "accuracy_m": 24.9,
+          "elapsed_ns": 1339356764912,
+          "obs_rt_ns": 16105295786218,
+          "obs_ms": 1796800727979,
+          "obs_ist": "12:48:47",
+          "matched": {
+            "station_id": "p2-koteshwar",
+            "station_name": "Koteshwar Road",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.10595,
+            "db_lon": 72.60091,
+            "offset_m": 251.4,
+            "offset_bearing_deg": 90.7,
+            "second_nearest_name": "Vishwakarma College",
+            "second_nearest_m": 991.7,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 10,
+          "seq": 1936,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.114391868002713,
+          "lon": 72.60861382819712,
+          "accuracy_m": 28.6,
+          "elapsed_ns": 1463356556278,
+          "obs_rt_ns": 16229295577584,
+          "obs_ms": 1796800851979,
+          "obs_ist": "12:50:51",
+          "matched": {
+            "station_id": "p2-vishwakarma",
+            "station_name": "Vishwakarma College",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.11447,
+            "db_lon": 72.60613,
+            "offset_m": 254.2,
+            "offset_bearing_deg": 92.0,
+            "second_nearest_name": "Tapovan Circle",
+            "second_nearest_m": 794.3,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 11,
+          "seq": 2082,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.120182673446834,
+          "lon": 72.61578429490328,
+          "accuracy_m": 28.1,
+          "elapsed_ns": 1573356364661,
+          "obs_rt_ns": 16339295385967,
+          "obs_ms": 1796800961979,
+          "obs_ist": "12:52:41",
+          "matched": {
+            "station_id": "p2-tapovan",
+            "station_name": "Tapovan Circle",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.12013,
+            "db_lon": 72.61324,
+            "offset_m": 260.3,
+            "offset_bearing_deg": 88.7,
+            "second_nearest_name": "Narmada Canal",
+            "second_nearest_m": 675.4,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 12,
+          "seq": 2219,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.12525297049433,
+          "lon": 72.62217063456774,
+          "accuracy_m": 28.6,
+          "elapsed_ns": 1678356284428,
+          "obs_rt_ns": 16444295305734,
+          "obs_ms": 1796801066979,
+          "obs_ist": "12:54:26",
+          "matched": {
+            "station_id": "p2-narmada-canal",
+            "station_name": "Narmada Canal",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.12516,
+            "db_lon": 72.61957,
+            "offset_m": 266.1,
+            "offset_bearing_deg": 87.8,
+            "second_nearest_name": "Koba Circle",
+            "second_nearest_m": 1012.2,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 13,
+          "seq": 2399,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.13208719715476,
+          "lon": 72.63072629459202,
+          "accuracy_m": 12.2,
+          "elapsed_ns": 1815356036448,
+          "obs_rt_ns": 16581295057754,
+          "obs_ms": 1796801203979,
+          "obs_ist": "12:56:43",
+          "matched": {
+            "station_id": "p2-koba-circle",
+            "station_name": "Koba Circle",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.13226,
+            "db_lon": 72.62849,
+            "offset_m": 229.5,
+            "offset_bearing_deg": 94.8,
+            "second_nearest_name": "Juna Koba",
+            "second_nearest_m": 1121.7,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 14,
+          "seq": 2669,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.14193786121905,
+          "lon": 72.63855549506843,
+          "accuracy_m": 31.6,
+          "elapsed_ns": 2020355520249,
+          "obs_rt_ns": 16786294541555,
+          "obs_ms": 1796801408978,
+          "obs_ist": "13:00:08",
+          "matched": {
+            "station_id": "p2-juna-koba",
+            "station_name": "Juna Koba",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.14182,
+            "db_lon": 72.63361,
+            "offset_m": 505.8,
+            "offset_bearing_deg": 88.5,
+            "second_nearest_name": "Koba Gam",
+            "second_nearest_m": 579.8,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 15,
+          "seq": 2803,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "low_quality",
+          "start_station_label": "",
+          "lat": 23.147571925073862,
+          "lon": 72.6438170671463,
+          "accuracy_m": 36.2,
+          "elapsed_ns": 2121355349836,
+          "obs_rt_ns": 16887294371142,
+          "obs_ms": 1796801509978,
+          "obs_ist": "13:01:49",
+          "matched": {
+            "station_id": "p2-koba-gam",
+            "station_name": "Koba Gam",
+            "line_codes": [
+              "YELLOW"
+            ],
+            "corridors": [
+              "Phase-2-Main"
+            ],
+            "db_lat": 23.14655,
+            "db_lon": 72.6412,
+            "offset_m": 290.7,
+            "offset_bearing_deg": 67.0,
+            "second_nearest_name": "GNLU",
+            "second_nearest_m": 843.0,
+            "within_50m_geofence": false
+          }
+        },
+        {
+          "idx": 16,
+          "seq": 2931,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.154280842281878,
+          "lon": 72.64736755751073,
+          "accuracy_m": 21.4,
+          "elapsed_ns": 2217355194156,
+          "obs_rt_ns": 16983294215462,
+          "obs_ms": 1796801605978,
+          "obs_ist": "13:03:25",
+          "matched": {
+            "station_id": "int-gnlu",
+            "station_name": "GNLU",
+            "line_codes": [
+              "YELLOW",
+              "VIOLET"
+            ],
+            "corridors": [
+              "Phase-2-Main",
+              "Phase-2-Branch"
+            ],
+            "db_lat": 23.1544,
+            "db_lon": 72.6474,
+            "offset_m": 13.7,
+            "offset_bearing_deg": 194.1,
+            "second_nearest_name": "Koba Gam",
+            "second_nearest_m": 1066.1,
+            "within_50m_geofence": true
+          }
+        },
+        {
+          "idx": 17,
+          "seq": 3631,
+          "type": "possible_stop",
+          "method": "automatic_location_stop",
+          "review_state": "unreviewed",
+          "coordinate_status": "fresh",
+          "start_station_label": "",
+          "lat": 23.157259058207273,
+          "lon": 72.66876940615475,
+          "accuracy_m": 2.6,
+          "elapsed_ns": 2762354690920,
+          "obs_rt_ns": 17528293712226,
+          "obs_ms": 1796802150977,
+          "obs_ist": "13:12:30",
+          "matched": {
+            "station_id": "p2b-pdpu",
+            "station_name": "PDPU",
+            "line_codes": [
+              "VIOLET"
+            ],
+            "corridors": [
+              "Phase-2-Branch"
+            ],
+            "db_lat": 23.1549,
+            "db_lon": 72.6612,
+            "offset_m": 817.1,
+            "offset_bearing_deg": 71.3,
+            "second_nearest_name": "GIFT City",
+            "second_nearest_m": 1769.5,
+            "within_50m_geofence": false
+          }
+        }
+      ],
+      "hops": [
+        {
+          "from_idx": 1,
+          "to_idx": 2,
+          "from_station": "Old High Court",
+          "from_id": "int-old-high-court",
+          "to_station": "Usmanpura",
+          "to_id": "ns-usmanpura",
+          "from_type": "manual_marker",
+          "to_type": "possible_stop",
+          "from_lat": 23.0374159,
+          "from_lon": 72.5670286,
+          "to_lat": 23.045843616127968,
+          "to_lon": 72.56503254175186,
+          "from_db_lat": 23.03733,
+          "from_db_lon": 72.56704,
+          "to_db_lat": 23.046,
+          "to_db_lon": 72.56498,
+          "duration_s": 132.3,
+          "gps_dist_m": 959.1,
+          "db_dist_m": 986.8,
+          "avg_speed_kmh": 26.1,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 2,
+          "to_idx": 3,
+          "from_station": "Usmanpura",
+          "from_id": "ns-usmanpura",
+          "to_station": "Vijay Nagar",
+          "to_id": "ns-vijay-nagar",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.045843616127968,
+          "from_lon": 72.56503254175186,
+          "to_lat": 23.056060736998916,
+          "to_lon": 72.56240892224014,
+          "from_db_lat": 23.046,
+          "from_db_lon": 72.56498,
+          "to_db_lat": 23.05618,
+          "to_db_lon": 72.56239,
+          "duration_s": 113.0,
+          "gps_dist_m": 1167.4,
+          "db_dist_m": 1162.6,
+          "avg_speed_kmh": 37.2,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 3,
+          "to_idx": 4,
+          "from_station": "Vijay Nagar",
+          "from_id": "ns-vijay-nagar",
+          "to_station": "Vadaj",
+          "to_id": "ns-vadaj",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.056060736998916,
+          "from_lon": 72.56240892224014,
+          "to_lat": 23.067743433639407,
+          "to_lon": 72.56566889584064,
+          "from_db_lat": 23.05618,
+          "from_db_lon": 72.56239,
+          "to_db_lat": 23.06766,
+          "to_db_lon": 72.5658,
+          "duration_s": 180.0,
+          "gps_dist_m": 1341.2,
+          "db_dist_m": 1323.3,
+          "avg_speed_kmh": 26.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 4,
+          "to_idx": 5,
+          "from_station": "Vadaj",
+          "from_id": "ns-vadaj",
+          "to_station": "Ranip",
+          "to_id": "ns-ranip",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.067743433639407,
+          "from_lon": 72.56566889584064,
+          "to_lat": 23.06771527044475,
+          "to_lon": 72.57403478957713,
+          "from_db_lat": 23.06766,
+          "from_db_lon": 72.5658,
+          "to_db_lat": 23.06774,
+          "to_db_lon": 72.5741,
+          "duration_s": 125.0,
+          "gps_dist_m": 855.9,
+          "db_dist_m": 849.2,
+          "avg_speed_kmh": 24.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 5,
+          "to_idx": 6,
+          "from_station": "Ranip",
+          "from_id": "ns-ranip",
+          "to_station": "Sabarmati Railway Station",
+          "to_id": "ns-sabarmati-rly",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.06771527044475,
+          "from_lon": 72.57403478957713,
+          "to_lat": 23.069758443161845,
+          "to_lon": 72.58675558492541,
+          "from_db_lat": 23.06774,
+          "from_db_lon": 72.5741,
+          "to_db_lat": 23.0695,
+          "to_db_lon": 72.5863,
+          "duration_s": 129.0,
+          "gps_dist_m": 1321.1,
+          "db_dist_m": 1263.4,
+          "avg_speed_kmh": 36.9,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 6,
+          "to_idx": 7,
+          "from_station": "Sabarmati Railway Station",
+          "from_id": "ns-sabarmati-rly",
+          "to_station": "Sabarmati",
+          "to_id": "ns-sabarmati",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.069758443161845,
+          "from_lon": 72.58675558492541,
+          "to_lat": 23.085685526020825,
+          "to_lon": 72.5922666862607,
+          "from_db_lat": 23.0695,
+          "from_db_lon": 72.5863,
+          "to_db_lat": 23.08564,
+          "to_db_lon": 72.59228,
+          "duration_s": 318.0,
+          "gps_dist_m": 1858.6,
+          "db_dist_m": 1896.1,
+          "avg_speed_kmh": 21.0,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 7,
+          "to_idx": 8,
+          "from_station": "Sabarmati",
+          "from_id": "ns-sabarmati",
+          "to_station": "Motera Stadium",
+          "to_id": "int-motera-stadium",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.085685526020825,
+          "from_lon": 72.5922666862607,
+          "to_lat": 23.096654838882387,
+          "to_lon": 72.59661848656833,
+          "from_db_lat": 23.08564,
+          "from_db_lon": 72.59228,
+          "to_db_lat": 23.09654,
+          "to_db_lon": 72.60071,
+          "duration_s": 177.0,
+          "gps_dist_m": 1298.4,
+          "db_dist_m": 1487.5,
+          "avg_speed_kmh": 26.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 8,
+          "to_idx": 9,
+          "from_station": "Motera Stadium",
+          "from_id": "int-motera-stadium",
+          "to_station": "Koteshwar Road",
+          "to_id": "p2-koteshwar",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.096654838882387,
+          "from_lon": 72.59661848656833,
+          "to_lat": 23.1059213,
+          "to_lon": 72.6033678,
+          "from_db_lat": 23.09654,
+          "from_db_lon": 72.60071,
+          "to_db_lat": 23.10595,
+          "to_db_lon": 72.60091,
+          "duration_s": 161.0,
+          "gps_dist_m": 1240.2,
+          "db_dist_m": 1046.5,
+          "avg_speed_kmh": 27.7,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 9,
+          "to_idx": 10,
+          "from_station": "Koteshwar Road",
+          "from_id": "p2-koteshwar",
+          "to_station": "Vishwakarma College",
+          "to_id": "p2-vishwakarma",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.1059213,
+          "from_lon": 72.6033678,
+          "to_lat": 23.114391868002713,
+          "to_lon": 72.60861382819712,
+          "from_db_lat": 23.10595,
+          "from_db_lon": 72.60091,
+          "to_db_lat": 23.11447,
+          "to_db_lon": 72.60613,
+          "duration_s": 124.0,
+          "gps_dist_m": 1084.0,
+          "db_dist_m": 1087.4,
+          "avg_speed_kmh": 31.5,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 10,
+          "to_idx": 11,
+          "from_station": "Vishwakarma College",
+          "from_id": "p2-vishwakarma",
+          "to_station": "Tapovan Circle",
+          "to_id": "p2-tapovan",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.114391868002713,
+          "from_lon": 72.60861382819712,
+          "to_lat": 23.120182673446834,
+          "to_lon": 72.61578429490328,
+          "from_db_lat": 23.11447,
+          "from_db_lon": 72.60613,
+          "to_db_lat": 23.12013,
+          "to_db_lon": 72.61324,
+          "duration_s": 110.0,
+          "gps_dist_m": 975.9,
+          "db_dist_m": 961.7,
+          "avg_speed_kmh": 31.9,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 11,
+          "to_idx": 12,
+          "from_station": "Tapovan Circle",
+          "from_id": "p2-tapovan",
+          "to_station": "Narmada Canal",
+          "to_id": "p2-narmada-canal",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.120182673446834,
+          "from_lon": 72.61578429490328,
+          "to_lat": 23.12525297049433,
+          "to_lon": 72.62217063456774,
+          "from_db_lat": 23.12013,
+          "from_db_lon": 72.61324,
+          "to_db_lat": 23.12516,
+          "to_db_lon": 72.61957,
+          "duration_s": 105.0,
+          "gps_dist_m": 862.8,
+          "db_dist_m": 855.5,
+          "avg_speed_kmh": 29.6,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 12,
+          "to_idx": 13,
+          "from_station": "Narmada Canal",
+          "from_id": "p2-narmada-canal",
+          "to_station": "Koba Circle",
+          "to_id": "p2-koba-circle",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.12525297049433,
+          "from_lon": 72.62217063456774,
+          "to_lat": 23.13208719715476,
+          "to_lon": 72.63072629459202,
+          "from_db_lat": 23.12516,
+          "from_db_lon": 72.61957,
+          "to_db_lat": 23.13226,
+          "to_db_lon": 72.62849,
+          "duration_s": 137.0,
+          "gps_dist_m": 1158.8,
+          "db_dist_m": 1206.4,
+          "avg_speed_kmh": 30.5,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 13,
+          "to_idx": 14,
+          "from_station": "Koba Circle",
+          "from_id": "p2-koba-circle",
+          "to_station": "Juna Koba",
+          "to_id": "p2-juna-koba",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.13208719715476,
+          "from_lon": 72.63072629459202,
+          "to_lat": 23.14193786121905,
+          "to_lon": 72.63855549506843,
+          "from_db_lat": 23.13226,
+          "from_db_lon": 72.62849,
+          "to_db_lat": 23.14182,
+          "to_db_lon": 72.63361,
+          "duration_s": 205.0,
+          "gps_dist_m": 1356.7,
+          "db_dist_m": 1184.9,
+          "avg_speed_kmh": 23.8,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 14,
+          "to_idx": 15,
+          "from_station": "Juna Koba",
+          "from_id": "p2-juna-koba",
+          "to_station": "Koba Gam",
+          "to_id": "p2-koba-gam",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.14193786121905,
+          "from_lon": 72.63855549506843,
+          "to_lat": 23.147571925073862,
+          "to_lon": 72.6438170671463,
+          "from_db_lat": 23.14182,
+          "from_db_lon": 72.63361,
+          "to_db_lat": 23.14655,
+          "to_db_lon": 72.6412,
+          "duration_s": 101.0,
+          "gps_dist_m": 825.8,
+          "db_dist_m": 937.5,
+          "avg_speed_kmh": 29.4,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 15,
+          "to_idx": 16,
+          "from_station": "Koba Gam",
+          "from_id": "p2-koba-gam",
+          "to_station": "GNLU",
+          "to_id": "int-gnlu",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.147571925073862,
+          "from_lon": 72.6438170671463,
+          "to_lat": 23.154280842281878,
+          "to_lon": 72.64736755751073,
+          "from_db_lat": 23.14655,
+          "from_db_lon": 72.6412,
+          "to_db_lat": 23.1544,
+          "to_db_lon": 72.6474,
+          "duration_s": 96.0,
+          "gps_dist_m": 829.6,
+          "db_dist_m": 1078.8,
+          "avg_speed_kmh": 31.1,
+          "same_station": false,
+          "is_post_trip_outlier": false
+        },
+        {
+          "from_idx": 16,
+          "to_idx": 17,
+          "from_station": "GNLU",
+          "from_id": "int-gnlu",
+          "to_station": "PDPU",
+          "to_id": "p2b-pdpu",
+          "from_type": "possible_stop",
+          "to_type": "possible_stop",
+          "from_lat": 23.154280842281878,
+          "from_lon": 72.64736755751073,
+          "to_lat": 23.157259058207273,
+          "to_lon": 72.66876940615475,
+          "from_db_lat": 23.1544,
+          "from_db_lon": 72.6474,
+          "to_db_lat": 23.1549,
+          "to_db_lon": 72.6612,
+          "duration_s": 545.0,
+          "gps_dist_m": 2213.0,
+          "db_dist_m": 1412.0,
+          "avg_speed_kmh": 14.6,
+          "same_station": false,
+          "is_post_trip_outlier": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ahmedabad Metro — Hop Time &amp; Station Correlation Map</title>
+<style>
+  :root {
+    --background: #0f1117;
+    --foreground: #e6edf3;
+    --muted: #8b949e;
+    --card: #161b22;
+    --popover: #1c2128;
+    --secondary: #21262d;
+    --border: #30363d;
+    --ring: #58a6ff;
+    --primary: #58a6ff;
+    --accent: #388bfd;
+    --destructive: #f85149;
+    --warning: #d29922;
+    --success: #3fb950;
+    --info: #58a6ff;
+    --chart-1: #58a6ff;
+    --chart-2: #3fb950;
+    --chart-3: #d29922;
+    --chart-4: #a371f7;
+    --chart-5: #f778ba;
+    --chart-6: #ff7b72;
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+  }
+  .kpi-sub {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--foreground);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .pill:hover { border-color: var(--ring); }
+  .pill.active {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 18%, var(--secondary));
+    font-weight: 600;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .spacer { flex: 1; }
+  .map-box {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    overflow: hidden;
+  }
+  .map-stage {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border-radius: calc(var(--radius) - 4px);
+    background: color-mix(in srgb, var(--background) 75%, var(--card));
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: grab;
+  }
+  .map-stage:active { cursor: grabbing; }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+  }
+  .zoom-controls {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+  }
+  .zbtn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--popover);
+    color: var(--foreground);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zbtn:hover { border-color: var(--ring); }
+  .legend {
+    position: absolute;
+    bottom: 26px;
+    left: 26px;
+    background: color-mix(in srgb, var(--popover) 92%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+    z-index: 9;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--popover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    max-width: 290px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    z-index: 999;
+    display: none;
+  }
+  .tt-title { font-weight: 700; margin-bottom: 4px; }
+  .tt-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; }
+  .tt-k { color: var(--muted); }
+  .tt-v { font-family: var(--font-mono); font-weight: 600; text-align: right; }
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .badge-warn { background: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--warning); border: 1px solid var(--warning); }
+  .badge-ok { background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); border: 1px solid var(--success); }
+  .badge-err { background: color-mix(in srgb, var(--destructive) 20%, transparent); color: var(--destructive); border: 1px solid var(--destructive); }
+  .hop-hit {
+    stroke: transparent;
+    stroke-width: 14px;
+    cursor: pointer;
+  }
+  .hop-line {
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+    transition: stroke-width 0.12s, opacity 0.12s;
+  }
+  .st-node { cursor: pointer; }
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .map-stage { height: 390px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Trips / Hops</div>
+      <div class="kpi-val">5 / 57</div>
+      <div class="kpi-sub">55 valid station-to-station hops</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Stations Observed</div>
+      <div class="kpi-val">30 / 54</div>
+      <div class="kpi-sub">22 Red · 7 Blue · 1 Interchange</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Phase-1 DB Offset</div>
+      <div class="kpi-val" style="color:var(--success)">11.6 m</div>
+      <div class="kpi-sub">median (max 65.7m Gandhigram)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Phase-2 DB Offset</div>
+      <div class="kpi-val" style="color:var(--destructive)">267.5 m</div>
+      <div class="kpi-sub">median (Motera–Koba Gam: 243–508m)</div>
+    </div>
+  </div>
+
+  <div class="controls" id="controls"></div>
+
+  <div class="map-box">
+    <div class="map-stage" id="mapStage">
+      <svg id="mapSvg" viewBox="0 0 700 500" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="zoom-controls">
+      <button class="zbtn" id="zIn" title="Zoom in">+</button>
+      <button class="zbtn" id="zOut" title="Zoom out">−</button>
+      <button class="zbtn" id="zReset" title="Reset view">⟲</button>
+    </div>
+    <div class="legend">
+      <div class="leg-item"><span class="dot" style="background:var(--chart-1)"></span> GNLU → APMC (50m 35s)</div>
+      <div class="leg-item"><span class="dot" style="background:var(--chart-2)"></span> APMC → Old High Court (14m 41s)</div>
+      <div class="leg-item"><span class="dot" style="background:var(--chart-3)"></span> Old High Court → Thaltej Gam (15m 01s)</div>
+      <div class="leg-item"><span class="dot" style="background:var(--chart-4)"></span> Thaltej Gam → Old High Court (14m 50s)</div>
+      <div class="leg-item"><span class="dot" style="background:var(--chart-5)"></span> Old High Court → GNLU (46m 02s)</div>
+      <div class="leg-item"><span class="dot" style="background:transparent;border:2px solid var(--destructive)"></span> DB offset &gt; 50m geofence (dashed vector)</div>
+    </div>
+    <div class="hint">
+      <span>Hover any segment for hop time, distance &amp; speed · Hover any station for DB correlation</span>
+      <span>Scroll to zoom · Drag to pan</span>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const DATA = {"stations": [{"id": "ns-apmc", "name": "APMC", "lat": 22.99773, "lon": 72.53725, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 22.997995312325656, "lon": 72.53717830404639, "offset_m": 30.4, "bearing_deg": 346.0, "accuracy_m": 10.7, "type": "possible_stop", "time_ist": "11:14:39"}, {"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 22.9977496387437, "lon": 72.5373112410307, "offset_m": 6.6, "bearing_deg": 70.8, "accuracy_m": 6.6, "type": "manual_marker", "time_ist": "11:16:10"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 22.9981039, "lon": 72.5365664, "offset_m": 81.4, "bearing_deg": 300.7, "accuracy_m": 64.8, "type": "manual_marker", "time_ist": "11:23:26"}], "mean_gps_lat": 22.99794961702312, "mean_gps_lon": 72.53701864835902, "mean_offset_m": 34.0, "spread_m": 85.8, "outside_geofence": false}, {"id": "ns-jivraj", "name": "Jivraj Park", "lat": 23.00551, "lon": 72.53357, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.005471425130963, "lon": 72.53352429717779, "offset_m": 6.3, "bearing_deg": 227.5, "accuracy_m": 14.8, "type": "possible_stop", "time_ist": "11:13:08"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 23.005623891949654, "lon": 72.5335166696459, "offset_m": 13.8, "bearing_deg": 336.7, "accuracy_m": 43.9, "type": "possible_stop", "time_ist": "11:26:27"}], "mean_gps_lat": 23.00554765854031, "mean_gps_lon": 72.53352048341185, "mean_offset_m": 6.6, "spread_m": 17.0, "outside_geofence": false}, {"id": "ns-rajiv", "name": "Rajiv Nagar", "lat": 23.00973, "lon": 72.53686, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.009739783592522, "lon": 72.53676809370518, "offset_m": 9.5, "bearing_deg": 276.6, "accuracy_m": 17.9, "type": "possible_stop", "time_ist": "11:10:37"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 23.00978391431272, "lon": 72.53700572066009, "offset_m": 16.1, "bearing_deg": 68.1, "accuracy_m": 27.6, "type": "possible_stop", "time_ist": "11:28:59"}], "mean_gps_lat": 23.00976184895262, "mean_gps_lon": 72.53688690718263, "mean_offset_m": 4.5, "spread_m": 24.8, "outside_geofence": false}, {"id": "ns-shreyas", "name": "Shreyas", "lat": 23.01364, "lon": 72.54944, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.01364017650485, "lon": 72.54929015412927, "offset_m": 15.3, "bearing_deg": 270.1, "accuracy_m": 22.4, "type": "possible_stop", "time_ist": "11:08:24"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 23.013627184554935, "lon": 72.54949433729053, "offset_m": 5.7, "bearing_deg": 104.4, "accuracy_m": 15.8, "type": "possible_stop", "time_ist": "11:31:04"}], "mean_gps_lat": 23.013633680529892, "mean_gps_lon": 72.5493922457099, "mean_offset_m": 4.9, "spread_m": 20.9, "outside_geofence": false}, {"id": "ns-paldi", "name": "Paldi", "lat": 23.01846, "lon": 72.56216, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.018460148014128, "lon": 72.56241763941944, "offset_m": 26.4, "bearing_deg": 90.0, "accuracy_m": 12.2, "type": "possible_stop", "time_ist": "11:05:49"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 23.018740522675216, "lon": 72.5626559369266, "offset_m": 59.6, "bearing_deg": 58.4, "accuracy_m": 14.8, "type": "possible_stop", "time_ist": "11:33:24"}], "mean_gps_lat": 23.018600335344672, "mean_gps_lon": 72.56253678817302, "mean_offset_m": 41.6, "spread_m": 39.6, "outside_geofence": false}, {"id": "ns-gandhigram", "name": "Gandhigram", "lat": 23.02667, "lon": 72.5689, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.02718084771186, "lon": 72.56896323524415, "offset_m": 57.2, "bearing_deg": 6.5, "accuracy_m": 11.7, "type": "possible_stop", "time_ist": "11:03:11"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 23.027336206287146, "lon": 72.56895359605551, "offset_m": 74.3, "bearing_deg": 4.2, "accuracy_m": 45.4, "type": "possible_stop", "time_ist": "11:35:58"}], "mean_gps_lat": 23.027258526999503, "mean_gps_lon": 72.56895841564983, "mean_offset_m": 65.7, "spread_m": 17.3, "outside_geofence": true}, {"id": "int-old-high-court", "name": "Old High Court", "lat": 23.03733, "lon": 72.56704, "line_codes": ["RED", "BLUE"], "corridors": ["North-South", "East-West"], "radius_m": 50.0, "is_interchange": true, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.03737307433039, "lon": 72.56713162176311, "offset_m": 10.5, "bearing_deg": 62.9, "accuracy_m": 11.2, "type": "possible_stop", "time_ist": "11:00:38"}, {"trip_id": "apmc-old_highcourt", "trip_label": "APMC \u2192 Old High Court", "lat": 23.037509405985475, "lon": 72.56688066758215, "offset_m": 25.8, "bearing_deg": 320.7, "accuracy_m": 16.3, "type": "possible_stop", "time_ist": "11:38:02"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.0373522, "lon": 72.567544, "offset_m": 51.6, "bearing_deg": 87.3, "accuracy_m": 87.6, "type": "manual_marker", "time_ist": "12:17:46"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.0374159, "lon": 72.5670286, "offset_m": 9.6, "bearing_deg": 353.0, "accuracy_m": 66.9, "type": "manual_marker", "time_ist": "12:26:32"}], "mean_gps_lat": 23.037412645078966, "mean_gps_lon": 72.56714622233632, "mean_offset_m": 14.2, "spread_m": 70.1, "outside_geofence": false}, {"id": "ns-usmanpura", "name": "Usmanpura", "lat": 23.046, "lon": 72.56498, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.04640470072627, "lon": 72.564911339432, "offset_m": 45.5, "bearing_deg": 351.1, "accuracy_m": 11.2, "type": "possible_stop", "time_ist": "10:58:33"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.045843616127968, "lon": 72.56503254175186, "offset_m": 18.2, "bearing_deg": 162.8, "accuracy_m": 44.4, "type": "possible_stop", "time_ist": "12:28:44"}], "mean_gps_lat": 23.04612415842712, "mean_gps_lon": 72.56497194059193, "mean_offset_m": 13.8, "spread_m": 63.6, "outside_geofence": false}, {"id": "ns-vijay-nagar", "name": "Vijay Nagar", "lat": 23.05618, "lon": 72.56239, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.056253059767187, "lon": 72.56234974600375, "offset_m": 9.1, "bearing_deg": 333.1, "accuracy_m": 32.7, "type": "possible_stop", "time_ist": "10:56:45"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.056060736998916, "lon": 72.56240892224014, "offset_m": 13.4, "bearing_deg": 171.7, "accuracy_m": 37.8, "type": "possible_stop", "time_ist": "12:30:37"}], "mean_gps_lat": 23.05615689838305, "mean_gps_lon": 72.56237933412194, "mean_offset_m": 2.8, "spread_m": 22.2, "outside_geofence": false}, {"id": "ns-vadaj", "name": "Vadaj", "lat": 23.06766, "lon": 72.5658, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.067734171636403, "lon": 72.56583946757019, "offset_m": 9.2, "bearing_deg": 26.1, "accuracy_m": 31.6, "type": "possible_stop", "time_ist": "10:53:57"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.067743433639407, "lon": 72.56566889584064, "offset_m": 16.3, "bearing_deg": 304.7, "accuracy_m": 41.3, "type": "possible_stop", "time_ist": "12:33:37"}], "mean_gps_lat": 23.067738802637905, "mean_gps_lon": 72.56575418170542, "mean_offset_m": 9.9, "spread_m": 17.5, "outside_geofence": false}, {"id": "ns-ranip", "name": "Ranip", "lat": 23.06774, "lon": 72.5741, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.067753072828054, "lon": 72.57408315315843, "offset_m": 2.3, "bearing_deg": 310.1, "accuracy_m": 13.8, "type": "possible_stop", "time_ist": "10:52:10"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.06771527044475, "lon": 72.57403478957713, "offset_m": 7.2, "bearing_deg": 247.6, "accuracy_m": 46.4, "type": "possible_stop", "time_ist": "12:35:42"}], "mean_gps_lat": 23.067734171636403, "mean_gps_lon": 72.57405897136778, "mean_offset_m": 4.2, "spread_m": 6.5, "outside_geofence": false}, {"id": "ns-sabarmati-rly", "name": "Sabarmati Railway Station", "lat": 23.0695, "lon": 72.5863, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.069757060147822, "lon": 72.58657713420689, "offset_m": 40.3, "bearing_deg": 44.8, "accuracy_m": 11.2, "type": "possible_stop", "time_ist": "10:49:48"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.069758443161845, "lon": 72.58675558492541, "offset_m": 54.8, "bearing_deg": 58.3, "accuracy_m": 32.1, "type": "possible_stop", "time_ist": "12:37:51"}], "mean_gps_lat": 23.069757751654834, "mean_gps_lon": 72.58666635956615, "mean_offset_m": 47.2, "spread_m": 18.3, "outside_geofence": false}, {"id": "ns-aec", "name": "AEC", "lat": 23.07511, "lon": 72.59321, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.075166237540543, "lon": 72.59329481050372, "offset_m": 10.7, "bearing_deg": 54.2, "accuracy_m": 10.7, "type": "possible_stop", "time_ist": "10:47:22"}], "mean_gps_lat": 23.075166237540543, "mean_gps_lon": 72.59329481050372, "mean_offset_m": 10.7, "spread_m": 0.0, "outside_geofence": false}, {"id": "ns-sabarmati", "name": "Sabarmati", "lat": 23.08564, "lon": 72.59228, "line_codes": ["RED"], "corridors": ["North-South"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.08559977915138, "lon": 72.59222620166838, "offset_m": 7.1, "bearing_deg": 230.9, "accuracy_m": 11.2, "type": "possible_stop", "time_ist": "10:44:17"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.085685526020825, "lon": 72.5922666862607, "offset_m": 5.2, "bearing_deg": 344.9, "accuracy_m": 21.4, "type": "possible_stop", "time_ist": "12:43:09"}], "mean_gps_lat": 23.085642652586102, "mean_gps_lon": 72.59224644396454, "mean_offset_m": 3.4, "spread_m": 10.4, "outside_geofence": false}, {"id": "int-motera-stadium", "name": "Motera Stadium", "lat": 23.09654, "lon": 72.60071, "line_codes": ["RED", "YELLOW"], "corridors": ["North-South", "Phase-2-Main"], "radius_m": 50.0, "is_interchange": true, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.09674951247871, "lon": 72.59672191925347, "offset_m": 408.6, "bearing_deg": 273.3, "accuracy_m": 21.4, "type": "possible_stop", "time_ist": "10:41:37"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.096654838882387, "lon": 72.59661848656833, "offset_m": 418.7, "bearing_deg": 271.7, "accuracy_m": 39.8, "type": "possible_stop", "time_ist": "12:46:06"}], "mean_gps_lat": 23.096702175680548, "mean_gps_lon": 72.5966702029109, "mean_offset_m": 413.6, "spread_m": 14.9, "outside_geofence": true}, {"id": "ew-thaltej-gam", "name": "Thaltej Gam", "lat": 23.0504, "lon": 72.5078, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.05033120326698, "lon": 72.50735230743885, "offset_m": 46.4, "bearing_deg": 260.5, "accuracy_m": 13.3, "type": "possible_stop", "time_ist": "11:57:16"}], "mean_gps_lat": 23.05033120326698, "mean_gps_lon": 72.50735230743885, "mean_offset_m": 46.4, "spread_m": 0.0, "outside_geofence": false}, {"id": "ew-thaltej", "name": "Thaltej", "lat": 23.04974, "lon": 72.51621, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.04977552499622, "lon": 72.51621239818633, "offset_m": 4.0, "bearing_deg": 3.6, "accuracy_m": 25.0, "type": "possible_stop", "time_ist": "11:54:12"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.049742584116757, "lon": 72.5161100551486, "offset_m": 10.2, "bearing_deg": 271.6, "accuracy_m": 16.8, "type": "possible_stop", "time_ist": "12:05:32"}], "mean_gps_lat": 23.04975905455649, "mean_gps_lon": 72.51616122666746, "mean_offset_m": 5.4, "spread_m": 11.1, "outside_geofence": false}, {"id": "ew-doordarshan", "name": "Doordarshan Kendra", "lat": 23.04817, "lon": 72.52447, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.048304836265743, "lon": 72.52423781901598, "offset_m": 28.1, "bearing_deg": 302.3, "accuracy_m": 43.9, "type": "possible_stop", "time_ist": "11:52:25"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.048181957565248, "lon": 72.5247458461672, "offset_m": 28.3, "bearing_deg": 87.3, "accuracy_m": 28.6, "type": "possible_stop", "time_ist": "12:07:39"}], "mean_gps_lat": 23.048243396915495, "mean_gps_lon": 72.5244918325916, "mean_offset_m": 8.5, "spread_m": 53.7, "outside_geofence": false}, {"id": "ew-gurukul", "name": "Gurukul Road", "lat": 23.04587, "lon": 72.53493, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.04594193585217, "lon": 72.53467882052064, "offset_m": 26.9, "bearing_deg": 287.3, "accuracy_m": 60.2, "type": "possible_stop", "time_ist": "11:50:43"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.045926932245493, "lon": 72.53515994176269, "offset_m": 24.4, "bearing_deg": 74.9, "accuracy_m": 26.0, "type": "possible_stop", "time_ist": "12:09:39"}], "mean_gps_lat": 23.04593443404883, "mean_gps_lon": 72.53491938114166, "mean_offset_m": 7.2, "spread_m": 49.3, "outside_geofence": false}, {"id": "ew-gujarat-univ", "name": "Gujarat University", "lat": 23.04486, "lon": 72.54361, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.0450008995831, "lon": 72.54334126599133, "offset_m": 31.6, "bearing_deg": 299.7, "accuracy_m": 55.1, "type": "possible_stop", "time_ist": "11:48:35"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.04483682382852, "lon": 72.54391836002469, "offset_m": 31.7, "bearing_deg": 94.7, "accuracy_m": 29.6, "type": "possible_stop", "time_ist": "12:11:34"}], "mean_gps_lat": 23.04491886170581, "mean_gps_lon": 72.54362981300801, "mean_offset_m": 6.9, "spread_m": 61.8, "outside_geofence": false}, {"id": "ew-commerce-six", "name": "Commerce Six Road", "lat": 23.0407, "lon": 72.55302, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.04082998074591, "lon": 72.55282966420054, "offset_m": 24.3, "bearing_deg": 306.6, "accuracy_m": 35.2, "type": "possible_stop", "time_ist": "11:46:56"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.04063241928816, "lon": 72.55322294309735, "offset_m": 22.1, "bearing_deg": 109.9, "accuracy_m": 43.4, "type": "possible_stop", "time_ist": "12:13:40"}], "mean_gps_lat": 23.040731200017035, "mean_gps_lon": 72.55302630364895, "mean_offset_m": 3.5, "spread_m": 45.8, "outside_geofence": false}, {"id": "ew-sp-stadium", "name": "SP Stadium", "lat": 23.03987, "lon": 72.56164, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "old_highcourt-thaltej_gam", "trip_label": "Old High Court \u2192 Thaltej Gam", "lat": 23.039853405207396, "lon": 72.56151465699077, "offset_m": 13.0, "bearing_deg": 261.8, "accuracy_m": 64.3, "type": "possible_stop", "time_ist": "11:44:21"}, {"trip_id": "thaltej_gam-old_highcourt", "trip_label": "Thaltej Gam \u2192 Old High Court", "lat": 23.039815980009735, "lon": 72.56199896335602, "offset_m": 37.2, "bearing_deg": 99.3, "accuracy_m": 46.9, "type": "possible_stop", "time_ist": "12:15:59"}], "mean_gps_lat": 23.039834692608565, "mean_gps_lon": 72.56175681017339, "mean_offset_m": 12.6, "spread_m": 49.7, "outside_geofence": false}, {"id": "ew-shahpur", "name": "Shahpur", "lat": 23.0392, "lon": 72.58124, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-gheekanta", "name": "Gheekanta", "lat": 23.0286, "lon": 72.58683, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-kalupur-rly", "name": "Kalupur Railway Station", "lat": 23.02512, "lon": 72.60305, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-kankaria-east", "name": "Kankaria East", "lat": 23.0152, "lon": 72.60442, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-apparel-park", "name": "Apparel Park", "lat": 23.01069, "lon": 72.61807, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-amraiwadi", "name": "Amraiwadi", "lat": 23.00776, "lon": 72.62866, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-rabari-colony", "name": "Rabari Colony", "lat": 23.00553, "lon": 72.63545, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-vastral", "name": "Vastral", "lat": 23.0036, "lon": 72.64761, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-nirant-cross", "name": "Nirant Cross Road", "lat": 22.99982, "lon": 72.65891, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "ew-vastral-gam", "name": "Vastral Gam", "lat": 22.99724, "lon": 72.66766, "line_codes": ["BLUE"], "corridors": ["East-West"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-koteshwar", "name": "Koteshwar Road", "lat": 23.10595, "lon": 72.60091, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.105922625400126, "lon": 72.60343917645514, "offset_m": 258.7, "bearing_deg": 90.7, "accuracy_m": 16.3, "type": "possible_stop", "time_ist": "10:39:03"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.1059213, "lon": 72.6033678, "offset_m": 251.4, "bearing_deg": 90.7, "accuracy_m": 24.9, "type": "possible_stop", "time_ist": "12:48:47"}], "mean_gps_lat": 23.105921962700062, "mean_gps_lon": 72.60340348822757, "mean_offset_m": 255.0, "spread_m": 7.3, "outside_geofence": true}, {"id": "p2-vishwakarma", "name": "Vishwakarma College", "lat": 23.11447, "lon": 72.60613, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.11440020799637, "lon": 72.60865255258977, "offset_m": 258.1, "bearing_deg": 91.7, "accuracy_m": 23.5, "type": "possible_stop", "time_ist": "10:37:02"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.114391868002713, "lon": 72.60861382819712, "offset_m": 254.2, "bearing_deg": 92.0, "accuracy_m": 28.6, "type": "possible_stop", "time_ist": "12:50:51"}], "mean_gps_lat": 23.11439603799954, "mean_gps_lon": 72.60863319039345, "mean_offset_m": 256.1, "spread_m": 4.1, "outside_geofence": true}, {"id": "p2-tapovan", "name": "Tapovan Circle", "lat": 23.12013, "lon": 72.61324, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.120189127512276, "lon": 72.61588219553232, "offset_m": 270.3, "bearing_deg": 88.6, "accuracy_m": 19.4, "type": "possible_stop", "time_ist": "10:35:20"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.120182673446834, "lon": 72.61578429490328, "offset_m": 260.3, "bearing_deg": 88.7, "accuracy_m": 28.1, "type": "possible_stop", "time_ist": "12:52:41"}], "mean_gps_lat": 23.120185900479555, "mean_gps_lon": 72.6158332452178, "mean_offset_m": 265.3, "spread_m": 10.0, "outside_geofence": true}, {"id": "p2-narmada-canal", "name": "Narmada Canal", "lat": 23.12516, "lon": 72.61957, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.125194548629224, "lon": 72.62224012054503, "offset_m": 273.1, "bearing_deg": 89.2, "accuracy_m": 18.4, "type": "possible_stop", "time_ist": "10:33:33"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.12525297049433, "lon": 72.62217063456774, "offset_m": 266.1, "bearing_deg": 87.8, "accuracy_m": 28.6, "type": "possible_stop", "time_ist": "12:54:26"}], "mean_gps_lat": 23.125223759561777, "mean_gps_lon": 72.62220537755638, "mean_offset_m": 269.6, "spread_m": 9.6, "outside_geofence": true}, {"id": "p2-koba-circle", "name": "Koba Circle", "lat": 23.13226, "lon": 72.62849, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.132255505770445, "lon": 72.63100155629218, "offset_m": 256.8, "bearing_deg": 90.1, "accuracy_m": 21.4, "type": "possible_stop", "time_ist": "10:31:38"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.13208719715476, "lon": 72.63072629459202, "offset_m": 229.5, "bearing_deg": 94.8, "accuracy_m": 12.2, "type": "possible_stop", "time_ist": "12:56:43"}], "mean_gps_lat": 23.132171351462603, "mean_gps_lon": 72.6308639254421, "mean_offset_m": 242.9, "spread_m": 33.8, "outside_geofence": true}, {"id": "p2-juna-koba", "name": "Juna Koba", "lat": 23.14182, "lon": 72.63361, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.141908566467464, "lon": 72.63859086669981, "offset_m": 509.4, "bearing_deg": 88.9, "accuracy_m": 17.9, "type": "possible_stop", "time_ist": "10:28:42"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.14193786121905, "lon": 72.63855549506843, "offset_m": 505.8, "bearing_deg": 88.5, "accuracy_m": 31.6, "type": "possible_stop", "time_ist": "13:00:08"}], "mean_gps_lat": 23.141923213843256, "mean_gps_lon": 72.63857318088412, "mean_offset_m": 507.6, "spread_m": 4.9, "outside_geofence": true}, {"id": "p2-koba-gam", "name": "Koba Gam", "lat": 23.14655, "lon": 72.6412, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.14757934305817, "lon": 72.64391262084246, "offset_m": 300.0, "bearing_deg": 67.6, "accuracy_m": 16.8, "type": "possible_stop", "time_ist": "10:26:57"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.147571925073862, "lon": 72.6438170671463, "offset_m": 290.7, "bearing_deg": 67.0, "accuracy_m": 36.2, "type": "possible_stop", "time_ist": "13:01:49"}], "mean_gps_lat": 23.147575634066015, "mean_gps_lon": 72.64386484399438, "mean_offset_m": 295.4, "spread_m": 9.8, "outside_geofence": true}, {"id": "int-gnlu", "name": "GNLU", "lat": 23.1544, "lon": 72.6474, "line_codes": ["YELLOW", "VIOLET"], "corridors": ["Phase-2-Main", "Phase-2-Branch"], "radius_m": 50.0, "is_interchange": true, "obs": [{"trip_id": "gnlu-apmc", "trip_label": "GNLU \u2192 APMC", "lat": 23.154303054325283, "lon": 72.64742036350071, "offset_m": 11.0, "bearing_deg": 169.1, "accuracy_m": 8.7, "type": "manual_marker", "time_ist": "10:25:45"}, {"trip_id": "old_highcourt-gnlu", "trip_label": "Old High Court \u2192 GNLU", "lat": 23.154280842281878, "lon": 72.64736755751073, "offset_m": 13.7, "bearing_deg": 194.1, "accuracy_m": 21.4, "type": "possible_stop", "time_ist": "13:03:25"}], "mean_gps_lat": 23.15429194830358, "mean_gps_lon": 72.64739396050572, "mean_offset_m": 12.0, "spread_m": 5.9, "outside_geofence": false}, {"id": "p2-raysan", "name": "Raysan", "lat": 23.1671, "lon": 72.6425, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-randesan", "name": "Randesan", "lat": 23.1791, "lon": 72.6473, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-dholakuva", "name": "Dholakuva Circle", "lat": 23.1873, "lon": 72.6468, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-infocity", "name": "Infocity", "lat": 23.192, "lon": 72.6343, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-sector-1", "name": "Sector 1", "lat": 23.1999, "lon": 72.6446, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-sector-10a", "name": "Sector 10A", "lat": 23.2109, "lon": 72.64639, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-sachivalaya", "name": "Sachivalaya", "lat": 23.2151, "lon": 72.65651, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-akshardham", "name": "Akshardham", "lat": 23.22368, "lon": 72.66418, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-juna-sachivalaya", "name": "Juna Sachivalaya", "lat": 23.22893, "lon": 72.65942, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-sector-16", "name": "Sector 16", "lat": 23.23388, "lon": 72.65017, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-sector-24", "name": "Sector 24", "lat": 23.24215, "lon": 72.64387, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2-mahatma-mandir", "name": "Mahatma Mandir", "lat": 23.23232, "lon": 72.6314, "line_codes": ["YELLOW"], "corridors": ["Phase-2-Main"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2b-pdpu", "name": "PDPU", "lat": 23.1549, "lon": 72.6612, "line_codes": ["VIOLET"], "corridors": ["Phase-2-Branch"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}, {"id": "p2b-gift-city", "name": "GIFT City", "lat": 23.15336, "lon": 72.68555, "line_codes": ["VIOLET"], "corridors": ["Phase-2-Branch"], "radius_m": 50.0, "is_interchange": false, "obs": [], "mean_gps_lat": null, "mean_gps_lon": null, "mean_offset_m": null, "spread_m": null, "outside_geofence": false}], "trips": [{"trip_id": "gnlu-apmc", "label": "GNLU \u2192 APMC", "corridor": "North-South (Phase 2 + Phase 1)", "start_time_ist": "10:25:35", "end_time_ist": "11:16:10", "total_duration_s": 3035.0, "hops": [{"from_station": "GNLU", "to_station": "Koba Gam", "from_id": "int-gnlu", "to_id": "p2-koba-gam", "from_lat": 23.154303054325283, "from_lon": 72.64742036350071, "to_lat": 23.14757934305817, "to_lon": 72.64391262084246, "duration_s": 73.0, "gps_dist_m": 829.2, "db_dist_m": 1078.8, "avg_speed_kmh": 40.9, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Koba Gam", "to_station": "Juna Koba", "from_id": "p2-koba-gam", "to_id": "p2-juna-koba", "from_lat": 23.14757934305817, "from_lon": 72.64391262084246, "to_lat": 23.141908566467464, "to_lon": 72.63859086669981, "duration_s": 105.0, "gps_dist_m": 832.9, "db_dist_m": 937.5, "avg_speed_kmh": 28.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Juna Koba", "to_station": "Koba Circle", "from_id": "p2-juna-koba", "to_id": "p2-koba-circle", "from_lat": 23.141908566467464, "from_lon": 72.63859086669981, "to_lat": 23.132255505770445, "to_lon": 72.63100155629218, "duration_s": 176.0, "gps_dist_m": 1324.5, "db_dist_m": 1184.9, "avg_speed_kmh": 27.1, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Koba Circle", "to_station": "Narmada Canal", "from_id": "p2-koba-circle", "to_id": "p2-narmada-canal", "from_lat": 23.132255505770445, "from_lon": 72.63100155629218, "to_lat": 23.125194548629224, "to_lon": 72.62224012054503, "duration_s": 115.0, "gps_dist_m": 1191.3, "db_dist_m": 1206.4, "avg_speed_kmh": 37.3, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Narmada Canal", "to_station": "Tapovan Circle", "from_id": "p2-narmada-canal", "to_id": "p2-tapovan", "from_lat": 23.125194548629224, "from_lon": 72.62224012054503, "to_lat": 23.120189127512276, "to_lon": 72.61588219553232, "duration_s": 107.0, "gps_dist_m": 855.9, "db_dist_m": 855.5, "avg_speed_kmh": 28.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Tapovan Circle", "to_station": "Vishwakarma College", "from_id": "p2-tapovan", "to_id": "p2-vishwakarma", "from_lat": 23.120189127512276, "from_lon": 72.61588219553232, "to_lat": 23.11440020799637, "to_lon": 72.60865255258977, "duration_s": 102.0, "gps_dist_m": 980.3, "db_dist_m": 961.7, "avg_speed_kmh": 34.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Vishwakarma College", "to_station": "Koteshwar Road", "from_id": "p2-vishwakarma", "to_id": "p2-koteshwar", "from_lat": 23.11440020799637, "from_lon": 72.60865255258977, "to_lat": 23.105922625400126, "to_lon": 72.60343917645514, "duration_s": 121.0, "gps_dist_m": 1083.0, "db_dist_m": 1087.4, "avg_speed_kmh": 32.2, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Koteshwar Road", "to_station": "Motera Stadium", "from_id": "p2-koteshwar", "to_id": "int-motera-stadium", "from_lat": 23.105922625400126, "from_lon": 72.60343917645514, "to_lat": 23.09674951247871, "to_lon": 72.59672191925347, "duration_s": 154.0, "gps_dist_m": 1229.8, "db_dist_m": 1046.5, "avg_speed_kmh": 28.7, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Motera Stadium", "to_station": "Sabarmati", "from_id": "int-motera-stadium", "to_id": "ns-sabarmati", "from_lat": 23.09674951247871, "from_lon": 72.59672191925347, "to_lat": 23.08559977915138, "to_lon": 72.59222620166838, "duration_s": 160.0, "gps_dist_m": 1322.3, "db_dist_m": 1487.5, "avg_speed_kmh": 29.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Sabarmati", "to_station": "AEC", "from_id": "ns-sabarmati", "to_id": "ns-aec", "from_lat": 23.08559977915138, "from_lon": 72.59222620166838, "to_lat": 23.075166237540543, "to_lon": 72.59329481050372, "duration_s": 185.0, "gps_dist_m": 1165.3, "db_dist_m": 1174.7, "avg_speed_kmh": 22.7, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "AEC", "to_station": "Sabarmati Railway Station", "from_id": "ns-aec", "to_id": "ns-sabarmati-rly", "from_lat": 23.075166237540543, "from_lon": 72.59329481050372, "to_lat": 23.069757060147822, "to_lon": 72.58657713420689, "duration_s": 146.0, "gps_dist_m": 913.3, "db_dist_m": 942.8, "avg_speed_kmh": 22.5, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Sabarmati Railway Station", "to_station": "Ranip", "from_id": "ns-sabarmati-rly", "to_id": "ns-ranip", "from_lat": 23.069757060147822, "from_lon": 72.58657713420689, "to_lat": 23.067753072828054, "to_lon": 72.57408315315843, "duration_s": 142.0, "gps_dist_m": 1297.5, "db_dist_m": 1263.4, "avg_speed_kmh": 32.9, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Ranip", "to_station": "Vadaj", "from_id": "ns-ranip", "to_id": "ns-vadaj", "from_lat": 23.067753072828054, "from_lon": 72.57408315315843, "to_lat": 23.067734171636403, "to_lon": 72.56583946757019, "duration_s": 107.0, "gps_dist_m": 843.4, "db_dist_m": 849.2, "avg_speed_kmh": 28.4, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Vadaj", "to_station": "Vijay Nagar", "from_id": "ns-vadaj", "to_id": "ns-vijay-nagar", "from_lat": 23.067734171636403, "from_lon": 72.56583946757019, "to_lat": 23.056253059767187, "to_lon": 72.56234974600375, "duration_s": 168.0, "gps_dist_m": 1325.6, "db_dist_m": 1323.3, "avg_speed_kmh": 28.4, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Vijay Nagar", "to_station": "Usmanpura", "from_id": "ns-vijay-nagar", "to_id": "ns-usmanpura", "from_lat": 23.056253059767187, "from_lon": 72.56234974600375, "to_lat": 23.04640470072627, "to_lon": 72.564911339432, "duration_s": 108.0, "gps_dist_m": 1126.0, "db_dist_m": 1162.6, "avg_speed_kmh": 37.5, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Usmanpura", "to_station": "Old High Court", "from_id": "ns-usmanpura", "to_id": "int-old-high-court", "from_lat": 23.04640470072627, "from_lon": 72.564911339432, "to_lat": 23.03737307433039, "to_lon": 72.56713162176311, "duration_s": 125.0, "gps_dist_m": 1029.6, "db_dist_m": 986.8, "avg_speed_kmh": 29.7, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Old High Court", "to_station": "Gandhigram", "from_id": "int-old-high-court", "to_id": "ns-gandhigram", "from_lat": 23.03737307433039, "from_lon": 72.56713162176311, "to_lat": 23.02718084771186, "to_lon": 72.56896323524415, "duration_s": 153.0, "gps_dist_m": 1148.7, "db_dist_m": 1200.5, "avg_speed_kmh": 27.0, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Gandhigram", "to_station": "Paldi", "from_id": "ns-gandhigram", "to_id": "ns-paldi", "from_lat": 23.02718084771186, "from_lon": 72.56896323524415, "to_lat": 23.018460148014128, "to_lon": 72.56241763941944, "duration_s": 158.0, "gps_dist_m": 1178.6, "db_dist_m": 1144.2, "avg_speed_kmh": 26.9, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Paldi", "to_station": "Shreyas", "from_id": "ns-paldi", "to_id": "ns-shreyas", "from_lat": 23.018460148014128, "from_lon": 72.56241763941944, "to_lat": 23.01364017650485, "to_lon": 72.54929015412927, "duration_s": 155.0, "gps_dist_m": 1446.5, "db_dist_m": 1407.8, "avg_speed_kmh": 33.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Shreyas", "to_station": "Rajiv Nagar", "from_id": "ns-shreyas", "to_id": "ns-rajiv", "from_lat": 23.01364017650485, "from_lon": 72.54929015412927, "to_lat": 23.009739783592522, "to_lon": 72.53676809370518, "duration_s": 133.0, "gps_dist_m": 1353.0, "db_dist_m": 1358.9, "avg_speed_kmh": 36.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Rajiv Nagar", "to_station": "Jivraj Park", "from_id": "ns-rajiv", "to_id": "ns-jivraj", "from_lat": 23.009739783592522, "from_lon": 72.53676809370518, "to_lat": 23.005471425130963, "to_lon": 72.53352429717779, "duration_s": 151.0, "gps_dist_m": 579.2, "db_dist_m": 577.6, "avg_speed_kmh": 13.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Jivraj Park", "to_station": "APMC", "from_id": "ns-jivraj", "to_id": "ns-apmc", "from_lat": 23.005471425130963, "from_lon": 72.53352429717779, "to_lat": 22.997995312325656, "to_lon": 72.53717830404639, "duration_s": 91.0, "gps_dist_m": 911.6, "db_dist_m": 943.5, "avg_speed_kmh": 36.1, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "APMC", "to_station": "APMC", "from_id": "ns-apmc", "to_id": "ns-apmc", "from_lat": 22.997995312325656, "from_lon": 72.53717830404639, "to_lat": 22.9977496387437, "to_lon": 72.5373112410307, "duration_s": 90.8, "gps_dist_m": 30.5, "db_dist_m": 0.0, "avg_speed_kmh": 1.2, "same_station": true, "is_post_trip_outlier": false}]}, {"trip_id": "apmc-old_highcourt", "label": "APMC \u2192 Old High Court", "corridor": "North-South (Phase 1)", "start_time_ist": "11:23:22", "end_time_ist": "11:38:02", "total_duration_s": 880.7, "hops": [{"from_station": "APMC", "to_station": "Jivraj Park", "from_id": "ns-apmc", "to_id": "ns-jivraj", "from_lat": 22.9981039, "from_lon": 72.5365664, "to_lat": 23.005623891949654, "to_lon": 72.5335166696459, "duration_s": 181.5, "gps_dist_m": 892.5, "db_dist_m": 943.5, "avg_speed_kmh": 17.7, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Jivraj Park", "to_station": "Rajiv Nagar", "from_id": "ns-jivraj", "to_id": "ns-rajiv", "from_lat": 23.005623891949654, "from_lon": 72.5335166696459, "to_lat": 23.00978391431272, "to_lon": 72.53700572066009, "duration_s": 152.0, "gps_dist_m": 584.4, "db_dist_m": 577.6, "avg_speed_kmh": 13.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Rajiv Nagar", "to_station": "Shreyas", "from_id": "ns-rajiv", "to_id": "ns-shreyas", "from_lat": 23.00978391431272, "from_lon": 72.53700572066009, "to_lat": 23.013627184554935, "to_lon": 72.54949433729053, "duration_s": 125.0, "gps_dist_m": 1347.7, "db_dist_m": 1358.9, "avg_speed_kmh": 38.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Shreyas", "to_station": "Paldi", "from_id": "ns-shreyas", "to_id": "ns-paldi", "from_lat": 23.013627184554935, "from_lon": 72.54949433729053, "to_lat": 23.018740522675216, "to_lon": 72.5626559369266, "duration_s": 140.0, "gps_dist_m": 1462.1, "db_dist_m": 1407.8, "avg_speed_kmh": 37.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Paldi", "to_station": "Gandhigram", "from_id": "ns-paldi", "to_id": "ns-gandhigram", "from_lat": 23.018740522675216, "from_lon": 72.5626559369266, "to_lat": 23.027336206287146, "to_lon": 72.56895359605551, "duration_s": 154.0, "gps_dist_m": 1152.8, "db_dist_m": 1144.2, "avg_speed_kmh": 26.9, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Gandhigram", "to_station": "Old High Court", "from_id": "ns-gandhigram", "to_id": "int-old-high-court", "from_lat": 23.027336206287146, "from_lon": 72.56895359605551, "to_lat": 23.037509405985475, "to_lon": 72.56688066758215, "duration_s": 124.0, "gps_dist_m": 1150.9, "db_dist_m": 1200.5, "avg_speed_kmh": 33.4, "same_station": false, "is_post_trip_outlier": false}]}, {"trip_id": "old_highcourt-thaltej_gam", "label": "Old High Court \u2192 Thaltej Gam", "corridor": "East-West", "start_time_ist": "11:42:15", "end_time_ist": "11:57:16", "total_duration_s": 901.2, "hops": [{"from_station": "SP Stadium", "to_station": "Commerce Six Road", "from_id": "ew-sp-stadium", "to_id": "ew-commerce-six", "from_lat": 23.039853405207396, "from_lon": 72.56151465699077, "to_lat": 23.04082998074591, "to_lon": 72.55282966420054, "duration_s": 155.0, "gps_dist_m": 895.3, "db_dist_m": 886.9, "avg_speed_kmh": 20.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Commerce Six Road", "to_station": "Gujarat University", "from_id": "ew-commerce-six", "to_id": "ew-gujarat-univ", "from_lat": 23.04082998074591, "from_lon": 72.55282966420054, "to_lat": 23.0450008995831, "to_lon": 72.54334126599133, "duration_s": 99.0, "gps_dist_m": 1076.0, "db_dist_m": 1068.2, "avg_speed_kmh": 39.1, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Gujarat University", "to_station": "Gurukul Road", "from_id": "ew-gujarat-univ", "to_id": "ew-gurukul", "from_lat": 23.0450008995831, "from_lon": 72.54334126599133, "to_lat": 23.04594193585217, "to_lon": 72.53467882052064, "duration_s": 128.0, "gps_dist_m": 892.5, "db_dist_m": 895.2, "avg_speed_kmh": 25.1, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Gurukul Road", "to_station": "Doordarshan Kendra", "from_id": "ew-gurukul", "to_id": "ew-doordarshan", "from_lat": 23.04594193585217, "from_lon": 72.53467882052064, "to_lat": 23.048304836265743, "to_lon": 72.52423781901598, "duration_s": 102.0, "gps_dist_m": 1100.2, "db_dist_m": 1100.4, "avg_speed_kmh": 38.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Doordarshan Kendra", "to_station": "Thaltej", "from_id": "ew-doordarshan", "to_id": "ew-thaltej", "from_lat": 23.048304836265743, "from_lon": 72.52423781901598, "to_lat": 23.04977552499622, "to_lon": 72.51621239818633, "duration_s": 107.0, "gps_dist_m": 837.3, "db_dist_m": 863.0, "avg_speed_kmh": 28.2, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Thaltej", "to_station": "Thaltej Gam", "from_id": "ew-thaltej", "to_id": "ew-thaltej-gam", "from_lat": 23.04977552499622, "from_lon": 72.51621239818633, "to_lat": 23.05033120326698, "to_lon": 72.50735230743885, "duration_s": 184.0, "gps_dist_m": 908.6, "db_dist_m": 863.6, "avg_speed_kmh": 17.8, "same_station": false, "is_post_trip_outlier": false}]}, {"trip_id": "thaltej_gam-old_highcourt", "label": "Thaltej Gam \u2192 Old High Court", "corridor": "East-West", "start_time_ist": "12:02:55", "end_time_ist": "12:17:46", "total_duration_s": 890.3, "hops": [{"from_station": "Thaltej", "to_station": "Doordarshan Kendra", "from_id": "ew-thaltej", "to_id": "ew-doordarshan", "from_lat": 23.049742584116757, "from_lon": 72.5161100551486, "to_lat": 23.048181957565248, "to_lon": 72.5247458461672, "duration_s": 127.0, "gps_dist_m": 900.5, "db_dist_m": 863.0, "avg_speed_kmh": 25.5, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Doordarshan Kendra", "to_station": "Gurukul Road", "from_id": "ew-doordarshan", "to_id": "ew-gurukul", "from_lat": 23.048181957565248, "from_lon": 72.5247458461672, "to_lat": 23.045926932245493, "to_lon": 72.53515994176269, "duration_s": 120.0, "gps_dist_m": 1094.7, "db_dist_m": 1100.4, "avg_speed_kmh": 32.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Gurukul Road", "to_station": "Gujarat University", "from_id": "ew-gurukul", "to_id": "ew-gujarat-univ", "from_lat": 23.045926932245493, "from_lon": 72.53515994176269, "to_lat": 23.04483682382852, "to_lon": 72.54391836002469, "duration_s": 115.0, "gps_dist_m": 904.3, "db_dist_m": 895.2, "avg_speed_kmh": 28.3, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Gujarat University", "to_station": "Commerce Six Road", "from_id": "ew-gujarat-univ", "to_id": "ew-commerce-six", "from_lat": 23.04483682382852, "from_lon": 72.54391836002469, "to_lat": 23.04063241928816, "to_lon": 72.55322294309735, "duration_s": 126.0, "gps_dist_m": 1060.7, "db_dist_m": 1068.2, "avg_speed_kmh": 30.3, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Commerce Six Road", "to_station": "SP Stadium", "from_id": "ew-commerce-six", "to_id": "ew-sp-stadium", "from_lat": 23.04063241928816, "from_lon": 72.55322294309735, "to_lat": 23.039815980009735, "to_lon": 72.56199896335602, "duration_s": 139.0, "gps_dist_m": 902.6, "db_dist_m": 886.9, "avg_speed_kmh": 23.4, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "SP Stadium", "to_station": "Old High Court", "from_id": "ew-sp-stadium", "to_id": "int-old-high-court", "from_lat": 23.039815980009735, "from_lon": 72.56199896335602, "to_lat": 23.0373522, "to_lon": 72.567544, "duration_s": 106.2, "gps_dist_m": 630.1, "db_dist_m": 620.6, "avg_speed_kmh": 21.4, "same_station": false, "is_post_trip_outlier": false}]}, {"trip_id": "old_highcourt-gnlu", "label": "Old High Court \u2192 GNLU", "corridor": "North-South (Phase 1 + Phase 2)", "start_time_ist": "12:26:28", "end_time_ist": "13:12:30", "total_duration_s": 2762.4, "hops": [{"from_station": "Old High Court", "to_station": "Usmanpura", "from_id": "int-old-high-court", "to_id": "ns-usmanpura", "from_lat": 23.0374159, "from_lon": 72.5670286, "to_lat": 23.045843616127968, "to_lon": 72.56503254175186, "duration_s": 132.3, "gps_dist_m": 959.1, "db_dist_m": 986.8, "avg_speed_kmh": 26.1, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Usmanpura", "to_station": "Vijay Nagar", "from_id": "ns-usmanpura", "to_id": "ns-vijay-nagar", "from_lat": 23.045843616127968, "from_lon": 72.56503254175186, "to_lat": 23.056060736998916, "to_lon": 72.56240892224014, "duration_s": 113.0, "gps_dist_m": 1167.4, "db_dist_m": 1162.6, "avg_speed_kmh": 37.2, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Vijay Nagar", "to_station": "Vadaj", "from_id": "ns-vijay-nagar", "to_id": "ns-vadaj", "from_lat": 23.056060736998916, "from_lon": 72.56240892224014, "to_lat": 23.067743433639407, "to_lon": 72.56566889584064, "duration_s": 180.0, "gps_dist_m": 1341.2, "db_dist_m": 1323.3, "avg_speed_kmh": 26.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Vadaj", "to_station": "Ranip", "from_id": "ns-vadaj", "to_id": "ns-ranip", "from_lat": 23.067743433639407, "from_lon": 72.56566889584064, "to_lat": 23.06771527044475, "to_lon": 72.57403478957713, "duration_s": 125.0, "gps_dist_m": 855.9, "db_dist_m": 849.2, "avg_speed_kmh": 24.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Ranip", "to_station": "Sabarmati Railway Station", "from_id": "ns-ranip", "to_id": "ns-sabarmati-rly", "from_lat": 23.06771527044475, "from_lon": 72.57403478957713, "to_lat": 23.069758443161845, "to_lon": 72.58675558492541, "duration_s": 129.0, "gps_dist_m": 1321.1, "db_dist_m": 1263.4, "avg_speed_kmh": 36.9, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Sabarmati Railway Station", "to_station": "Sabarmati", "from_id": "ns-sabarmati-rly", "to_id": "ns-sabarmati", "from_lat": 23.069758443161845, "from_lon": 72.58675558492541, "to_lat": 23.085685526020825, "to_lon": 72.5922666862607, "duration_s": 318.0, "gps_dist_m": 1858.6, "db_dist_m": 1896.1, "avg_speed_kmh": 21.0, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Sabarmati", "to_station": "Motera Stadium", "from_id": "ns-sabarmati", "to_id": "int-motera-stadium", "from_lat": 23.085685526020825, "from_lon": 72.5922666862607, "to_lat": 23.096654838882387, "to_lon": 72.59661848656833, "duration_s": 177.0, "gps_dist_m": 1298.4, "db_dist_m": 1487.5, "avg_speed_kmh": 26.4, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Motera Stadium", "to_station": "Koteshwar Road", "from_id": "int-motera-stadium", "to_id": "p2-koteshwar", "from_lat": 23.096654838882387, "from_lon": 72.59661848656833, "to_lat": 23.1059213, "to_lon": 72.6033678, "duration_s": 161.0, "gps_dist_m": 1240.2, "db_dist_m": 1046.5, "avg_speed_kmh": 27.7, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Koteshwar Road", "to_station": "Vishwakarma College", "from_id": "p2-koteshwar", "to_id": "p2-vishwakarma", "from_lat": 23.1059213, "from_lon": 72.6033678, "to_lat": 23.114391868002713, "to_lon": 72.60861382819712, "duration_s": 124.0, "gps_dist_m": 1084.0, "db_dist_m": 1087.4, "avg_speed_kmh": 31.5, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Vishwakarma College", "to_station": "Tapovan Circle", "from_id": "p2-vishwakarma", "to_id": "p2-tapovan", "from_lat": 23.114391868002713, "from_lon": 72.60861382819712, "to_lat": 23.120182673446834, "to_lon": 72.61578429490328, "duration_s": 110.0, "gps_dist_m": 975.9, "db_dist_m": 961.7, "avg_speed_kmh": 31.9, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Tapovan Circle", "to_station": "Narmada Canal", "from_id": "p2-tapovan", "to_id": "p2-narmada-canal", "from_lat": 23.120182673446834, "from_lon": 72.61578429490328, "to_lat": 23.12525297049433, "to_lon": 72.62217063456774, "duration_s": 105.0, "gps_dist_m": 862.8, "db_dist_m": 855.5, "avg_speed_kmh": 29.6, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Narmada Canal", "to_station": "Koba Circle", "from_id": "p2-narmada-canal", "to_id": "p2-koba-circle", "from_lat": 23.12525297049433, "from_lon": 72.62217063456774, "to_lat": 23.13208719715476, "to_lon": 72.63072629459202, "duration_s": 137.0, "gps_dist_m": 1158.8, "db_dist_m": 1206.4, "avg_speed_kmh": 30.5, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Koba Circle", "to_station": "Juna Koba", "from_id": "p2-koba-circle", "to_id": "p2-juna-koba", "from_lat": 23.13208719715476, "from_lon": 72.63072629459202, "to_lat": 23.14193786121905, "to_lon": 72.63855549506843, "duration_s": 205.0, "gps_dist_m": 1356.7, "db_dist_m": 1184.9, "avg_speed_kmh": 23.8, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Juna Koba", "to_station": "Koba Gam", "from_id": "p2-juna-koba", "to_id": "p2-koba-gam", "from_lat": 23.14193786121905, "from_lon": 72.63855549506843, "to_lat": 23.147571925073862, "to_lon": 72.6438170671463, "duration_s": 101.0, "gps_dist_m": 825.8, "db_dist_m": 937.5, "avg_speed_kmh": 29.4, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "Koba Gam", "to_station": "GNLU", "from_id": "p2-koba-gam", "to_id": "int-gnlu", "from_lat": 23.147571925073862, "from_lon": 72.6438170671463, "to_lat": 23.154280842281878, "to_lon": 72.64736755751073, "duration_s": 96.0, "gps_dist_m": 829.6, "db_dist_m": 1078.8, "avg_speed_kmh": 31.1, "same_station": false, "is_post_trip_outlier": false}, {"from_station": "GNLU", "to_station": "PDPU", "from_id": "int-gnlu", "to_id": "p2b-pdpu", "from_lat": 23.154280842281878, "from_lon": 72.64736755751073, "to_lat": 23.157259058207273, "to_lon": 72.66876940615475, "duration_s": 545.0, "gps_dist_m": 2213.0, "db_dist_m": 1412.0, "avg_speed_kmh": 14.6, "same_station": false, "is_post_trip_outlier": true}]}]};
+
+const TRIP_COLORS = {
+  "gnlu-apmc": "var(--chart-1)",
+  "apmc-old_highcourt": "var(--chart-2)",
+  "old_highcourt-thaltej_gam": "var(--chart-3)",
+  "thaltej_gam-old_highcourt": "var(--chart-4)",
+  "old_highcourt-gnlu": "var(--chart-5)"
+};
+
+let activeTrip = "all";
+let showAllDb = true;
+let showOffsets = true;
+
+// Bounds from observed stations + padding
+const obsStations = DATA.stations.filter(s => s.obs.length > 0);
+const lats = obsStations.map(s => s.lat);
+const lons = obsStations.map(s => s.lon);
+const minLat = Math.min(...lats) - 0.012;
+const maxLat = Math.max(...lats) + 0.008;
+const minLon = Math.min(...lons) - 0.045;
+const maxLon = Math.max(...lons) + 0.014;
+
+const W = 700, H = 500;
+const midLat = (minLat + maxLat) / 2;
+const cosLat = Math.cos(midLat * Math.PI / 180);
+
+// Aspect-preserving projection
+const dLonM = (maxLon - minLon) * cosLat;
+const dLatM = (maxLat - minLat);
+const scale = Math.min((W - 60) / dLonM, (H - 50) / dLatM);
+const xOff = (W - dLonM * scale) / 2;
+const yOff = (H - dLatM * scale) / 2;
+
+function proj(lat, lon) {
+  const x = xOff + (lon - minLon) * cosLat * scale;
+  const y = H - yOff - (lat - minLat) * scale;
+  return [x, y];
+}
+
+function fmtDur(s) {
+  const m = Math.floor(s / 60);
+  const rem = Math.round(s % 60);
+  return m > 0 ? `${m}m ${rem}s` : `${s.toFixed(1)}s`;
+}
+
+// Pan & zoom state
+let vb = { x: 0, y: 0, w: W, h: H };
+const svg = document.getElementById("mapSvg");
+function applyViewBox() {
+  svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+}
+
+function zoomAt(factor, cx = W / 2, cy = H / 2) {
+  const nw = Math.max(60, Math.min(W * 1.4, vb.w * factor));
+  const nh = Math.max(43, Math.min(H * 1.4, vb.h * factor));
+  const rx = (cx - vb.x) / vb.w;
+  const ry = (cy - vb.y) / vb.h;
+  vb.x = cx - rx * nw;
+  vb.y = cy - ry * nh;
+  vb.w = nw;
+  vb.h = nh;
+  applyViewBox();
+}
+
+document.getElementById("zIn").onclick = () => zoomAt(0.75, vb.x + vb.w / 2, vb.y + vb.h / 2);
+document.getElementById("zOut").onclick = () => zoomAt(1.33, vb.x + vb.w / 2, vb.y + vb.h / 2);
+document.getElementById("zReset").onclick = () => { vb = { x: 0, y: 0, w: W, h: H }; applyViewBox(); };
+
+const stage = document.getElementById("mapStage");
+stage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  const cx = vb.x + ((e.clientX - rect.left) / rect.width) * vb.w;
+  const cy = vb.y + ((e.clientY - rect.top) / rect.height) * vb.h;
+  zoomAt(e.deltaY < 0 ? 0.85 : 1.18, cx, cy);
+}, { passive: false });
+
+let dragging = false, dragStart = null;
+stage.addEventListener("mousedown", (e) => {
+  dragging = true;
+  dragStart = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y };
+});
+window.addEventListener("mousemove", (e) => {
+  if (!dragging || !dragStart) return;
+  const rect = svg.getBoundingClientRect();
+  const dx = (e.clientX - dragStart.x) * (vb.w / rect.width);
+  const dy = (e.clientY - dragStart.y) * (vb.h / rect.height);
+  vb.x = dragStart.vx - dx;
+  vb.y = dragStart.vy - dy;
+  applyViewBox();
+});
+window.addEventListener("mouseup", () => { dragging = false; });
+
+// Controls
+function renderControls() {
+  const el = document.getElementById("controls");
+  el.innerHTML = "";
+  const allBtn = document.createElement("button");
+  allBtn.className = "pill" + (activeTrip === "all" ? " active" : "");
+  allBtn.textContent = "All 5 Trips";
+  allBtn.onclick = () => { activeTrip = "all"; renderControls(); renderMap(); };
+  el.appendChild(allBtn);
+
+  for (const t of DATA.trips) {
+    const b = document.createElement("button");
+    b.className = "pill" + (activeTrip === t.trip_id ? " active" : "");
+    b.innerHTML = `<span class="dot" style="background:${TRIP_COLORS[t.trip_id]}"></span>${t.label}`;
+    b.onclick = () => { activeTrip = t.trip_id; renderControls(); renderMap(); };
+    el.appendChild(b);
+  }
+
+  const sp = document.createElement("div");
+  sp.className = "spacer";
+  el.appendChild(sp);
+
+  const offBtn = document.createElement("button");
+  offBtn.className = "pill" + (showOffsets ? " active" : "");
+  offBtn.textContent = "DB Offset Vectors";
+  offBtn.onclick = () => { showOffsets = !showOffsets; renderControls(); renderMap(); };
+  el.appendChild(offBtn);
+}
+
+// Tooltip
+const tt = document.getElementById("tooltip");
+function showTip(e, html) {
+  tt.innerHTML = html;
+  tt.style.display = "block";
+  moveTip(e);
+}
+function moveTip(e) {
+  const pad = 12;
+  let x = e.clientX + pad;
+  let y = e.clientY + pad;
+  const r = tt.getBoundingClientRect();
+  if (x + r.width > window.innerWidth - 8) x = e.clientX - r.width - pad;
+  if (y + r.height > window.innerHeight - 8) y = e.clientY - r.height - pad;
+  tt.style.left = x + "px";
+  tt.style.top = y + "px";
+}
+function hideTip() { tt.style.display = "none"; }
+
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function renderMap() {
+  svg.innerHTML = "";
+
+  // Subtle lat/lon grid
+  const gGrid = svgEl("g", { opacity: "0.22" });
+  for (let lat = 23.00; lat <= 23.16; lat += 0.02) {
+    const [x1, y1] = proj(lat, minLon);
+    const [x2, y2] = proj(lat, maxLon);
+    gGrid.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": "0.6", "stroke-dasharray": "3 3" }));
+  }
+  for (let lon = 72.50; lon <= 72.66; lon += 0.02) {
+    const [x1, y1] = proj(minLat, lon);
+    const [x2, y2] = proj(maxLat, lon);
+    gGrid.appendChild(svgEl("line", { x1, y1, x2, y2, stroke: "var(--border)", "stroke-width": "0.6", "stroke-dasharray": "3 3" }));
+  }
+  svg.appendChild(gGrid);
+
+  // Reference DB stations (unobserved in muted gray)
+  const gDb = svgEl("g");
+  for (const st of DATA.stations) {
+    if (st.lat < minLat - 0.01 || st.lat > maxLat + 0.01 || st.lon < minLon - 0.02 || st.lon > maxLon + 0.02) continue;
+    const [x, y] = proj(st.lat, st.lon);
+    if (st.obs.length === 0) {
+      const c = svgEl("circle", { cx: x, cy: y, r: 2.2, fill: "var(--muted)", opacity: "0.35" });
+      c.addEventListener("mouseenter", (e) => showTip(e, `<div class="tt-title">${st.name}</div><div class="tt-row"><span class="tt-k">DB ID</span><span class="tt-v">${st.id}</span></div><div class="tt-row"><span class="tt-k">Status</span><span class="tt-v">Not in 5 trips</span></div>`));
+      c.addEventListener("mousemove", moveTip);
+      c.addEventListener("mouseleave", hideTip);
+      gDb.appendChild(c);
+    }
+  }
+  svg.appendChild(gDb);
+
+  // Offset vectors (DB -> Mean GPS)
+  if (showOffsets) {
+    const gOff = svgEl("g");
+    for (const st of obsStations) {
+      if (st.mean_gps_lat == null) continue;
+      const [dx, dy] = proj(st.lat, st.lon);
+      const [gx, gy] = proj(st.mean_gps_lat, st.mean_gps_lon);
+      if (st.outside_geofence) {
+        gOff.appendChild(svgEl("line", {
+          x1: dx, y1: dy, x2: gx, y2: gy,
+          stroke: "var(--destructive)", "stroke-width": "1.2", "stroke-dasharray": "2.5 2", opacity: "0.85"
+        }));
+        gOff.appendChild(svgEl("circle", {
+          cx: dx, cy: dy, r: 3.2, fill: "none", stroke: "var(--destructive)", "stroke-width": "1.2", opacity: "0.85"
+        }));
+      }
+    }
+    svg.appendChild(gOff);
+  }
+
+  // Hops for selected trips
+  const tripsToDraw = activeTrip === "all" ? DATA.trips : DATA.trips.filter(t => t.trip_id === activeTrip);
+  const gHops = svgEl("g");
+
+  tripsToDraw.forEach((t, tIdx) => {
+    const color = TRIP_COLORS[t.trip_id];
+    // Slight perpendicular offset when showing all trips so bidirectional lines don't overlap identically
+    const offsetPx = activeTrip === "all" ? (tIdx - 2) * 1.4 : 0;
+
+    t.hops.forEach((h) => {
+      if (h.same_station) return;
+      const [x1, y1] = proj(h.from_lat, h.from_lon);
+      const [x2, y2] = proj(h.to_lat, h.to_lon);
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len * offsetPx;
+      const ny = dx / len * offsetPx;
+
+      const ax = x1 + nx, ay = y1 + ny;
+      const bx = x2 + nx, by = y2 + ny;
+
+      const line = svgEl("line", {
+        x1: ax, y1: ay, x2: bx, y2: by,
+        stroke: h.is_post_trip_outlier ? "var(--muted)" : color,
+        "stroke-width": activeTrip === "all" ? "2.4" : "3.6",
+        "stroke-dasharray": h.is_post_trip_outlier ? "4 3" : "none",
+        opacity: h.is_post_trip_outlier ? "0.45" : "0.88",
+        class: "hop-line"
+      });
+
+      // Direction chevron at midpoint
+      const mx = (ax + bx) / 2, my = (ay + by) / 2;
+      const ux = dx / len, uy = dy / len;
+      const sz = activeTrip === "all" ? 3.5 : 4.5;
+      const p1 = `${mx + ux * sz},${my + uy * sz}`;
+      const p2 = `${mx - ux * sz - uy * sz * 0.7},${my - uy * sz + ux * sz * 0.7}`;
+      const p3 = `${mx - ux * sz + uy * sz * 0.7},${my - uy * sz - ux * sz * 0.7}`;
+      const chev = svgEl("polygon", {
+        points: `${p1} ${p2} ${p3}`,
+        fill: h.is_post_trip_outlier ? "var(--muted)" : color,
+        opacity: h.is_post_trip_outlier ? "0.45" : "0.95",
+        "pointer-events": "none"
+      });
+
+      const hit = svgEl("line", {
+        x1: ax, y1: ay, x2: bx, y2: by,
+        class: "hop-hit"
+      });
+
+      hit.addEventListener("mouseenter", (e) => {
+        line.setAttribute("stroke-width", "5.5");
+        line.setAttribute("opacity", "1");
+        let note = "";
+        if (h.from_id === "ns-sabarmati-rly" && h.to_id === "ns-sabarmati") {
+          note = `<div class="badge badge-warn">AEC stop not triggered (2-interval span)</div>`;
+        } else if (h.is_post_trip_outlier) {
+          note = `<div class="badge badge-err">Post-trip movement after GNLU</div>`;
+        }
+        showTip(e, `
+          <div class="tt-title">${h.from_station} → ${h.to_station}</div>
+          <div class="tt-row"><span class="tt-k">Trip</span><span class="tt-v">${t.label}</span></div>
+          <div class="tt-row"><span class="tt-k">Hop Time</span><span class="tt-v">${fmtDur(h.duration_s)} (${h.duration_s}s)</span></div>
+          <div class="tt-row"><span class="tt-k">GPS / DB Dist</span><span class="tt-v">${Math.round(h.gps_dist_m)}m / ${Math.round(h.db_dist_m)}m</span></div>
+          <div class="tt-row"><span class="tt-k">Avg Speed</span><span class="tt-v">${h.avg_speed_kmh} km/h</span></div>
+          ${note}
+        `);
+      });
+      hit.addEventListener("mousemove", moveTip);
+      hit.addEventListener("mouseleave", () => {
+        line.setAttribute("stroke-width", activeTrip === "all" ? "2.4" : "3.6");
+        line.setAttribute("opacity", h.is_post_trip_outlier ? "0.45" : "0.88");
+        hideTip();
+      });
+
+      gHops.appendChild(line);
+      gHops.appendChild(chev);
+      gHops.appendChild(hit);
+    });
+  });
+  svg.appendChild(gHops);
+
+  // Observed station markers (at mean GPS location)
+  const gSt = svgEl("g");
+  const keyLabels = new Set(["GNLU", "Motera Stadium", "Old High Court", "APMC", "Thaltej Gam", "Sabarmati"]);
+  for (const st of obsStations) {
+    const [gx, gy] = proj(st.mean_gps_lat, st.mean_gps_lon);
+    const isErr = st.outside_geofence;
+    const isInt = st.is_interchange;
+    const r = isInt ? 5.2 : 3.6;
+
+    const c = svgEl("circle", {
+      cx: gx, cy: gy, r,
+      fill: "var(--card)",
+      stroke: isErr ? "var(--destructive)" : (st.line_codes.includes("BLUE") && !st.line_codes.includes("RED") ? "var(--chart-3)" : "var(--foreground)"),
+      "stroke-width": isInt ? "2.4" : "1.8",
+      class: "st-node"
+    });
+
+    c.addEventListener("mouseenter", (e) => {
+      const badge = isErr
+        ? `<div class="badge badge-err">Outside 50m DB geofence (${st.mean_offset_m}m)</div>`
+        : `<div class="badge badge-ok">Within 50m DB geofence (${st.mean_offset_m}m)</div>`;
+      showTip(e, `
+        <div class="tt-title">${st.name}</div>
+        <div class="tt-row"><span class="tt-k">Lines</span><span class="tt-v">${st.line_codes.join(" / ")}</span></div>
+        <div class="tt-row"><span class="tt-k">Observations</span><span class="tt-v">${st.obs.length}</span></div>
+        <div class="tt-row"><span class="tt-k">Mean DB Offset</span><span class="tt-v">${st.mean_offset_m} m</span></div>
+        <div class="tt-row"><span class="tt-k">Inter-trip Spread</span><span class="tt-v">${st.spread_m} m</span></div>
+        ${badge}
+      `);
+    });
+    c.addEventListener("mousemove", moveTip);
+    c.addEventListener("mouseleave", hideTip);
+    gSt.appendChild(c);
+
+    if (keyLabels.has(st.name)) {
+      const isLeft = st.name === "Thaltej Gam";
+      const lbl = svgEl("text", {
+        x: isLeft ? gx - 7 : gx + 7, y: gy + 3,
+        "text-anchor": isLeft ? "end" : "start",
+        fill: "var(--foreground)",
+        "font-size": "9.5",
+        "font-weight": "600",
+        "pointer-events": "none"
+      });
+      lbl.textContent = st.name;
+      gSt.appendChild(lbl);
+    }
+  }
+  svg.appendChild(gSt);
+}
+
+renderControls();
+renderMap();
+</script>
+</body>
+</html>
